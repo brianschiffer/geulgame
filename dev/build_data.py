@@ -1,5 +1,7 @@
 import csv,re,collections,json,sys
-D='/home/claude/dl/'
+import os
+# raw downloads (ko_50k.txt, kengdic.tsv, hun/ = the hunspell-dict-ko npm package); override with GEULGAM_RAW
+D=os.environ.get('GEULGAM_RAW','raw/').rstrip('/')+'/'
 rank={}
 for i,l in enumerate(open(D+'ko_50k.txt',encoding='utf8')):
     rank.setdefault(l.split()[0],i)
@@ -14,7 +16,7 @@ with open(D+'kengdic.tsv',encoding='utf8') as f:
         ents[s].append((row['level'] or 'Z', g))
         if (row['hanja'] or '').strip(): hanja.add(s)
 LOWER_EN=set()
-for _l in open('/home/claude/dl/hun/package/index.dic',encoding='utf8').read().split('\n')[1:]:
+for _l in open(D+'hun/package/index.dic',encoding='utf8').read().split('\n')[1:]:
     _w=_l.split('/')[0]
     if _w and not _w[0].isupper(): LOWER_EN.add(_w)
 OVERRIDE={'제왕':'emperor, monarch','장편소설':'novel (full-length)','미국인':'an American','덩치':'build, bulk (body size)'}
@@ -29,7 +31,7 @@ STOP=set('라고 이라고 에서 에게 에게서 한테 한테서 으로 까�
 for w in STOP: ents.pop(w,None)
 # proper nouns: every English meaning is a name (capitalized, and English only knows it capitalized)
 lower=set()
-for l in open('/home/claude/dl/hun/package/index.dic',encoding='utf8').read().split('\n')[1:]:
+for l in open(D+'hun/package/index.dic',encoding='utf8').read().split('\n')[1:]:
     w=l.split('/')[0]
     if w and not w[0].isupper(): lower.add(w)
 CONN={'of','de','la','the','and','von','van','del','al','el','du','da','e','le','di','upon','on'}

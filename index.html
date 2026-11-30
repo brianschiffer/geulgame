@@ -452,9 +452,9 @@ function lineScore(w){
 // one-line description of any valid line: word, chain, either + particle
 function lineHTML(w){
   const li = !isWord(w) && lineInfo(w);
-  if (!li) return `<b>${w}</b> · ${defOf(w)}`;
+  if (!li) return `<b>${esc(w)}</b> · ${defOf(w)}`;
   const base = li.plen ? li.base : w, ws = chainWords(base, li.segs);
-  let h = ws.length>1 ? `<b>${ws.join(' → ')}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${ws.length}` : `<b>${base}</b> · ${defOf(base)}`;
+  let h = ws.length>1 ? `<b>${esc(ws.join(' → '))}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${ws.length}` : `<b>${base}</b> · ${defOf(base)}`;
   if (li.plen) h += ` + <b>${li.p}</b> <span class="gl">${P_GLOSS[li.p]}</span> <span class="ptag">particle</span>`;
   return h;
 }
@@ -509,7 +509,7 @@ function draw(n, anim=true){
   if (anim) S.fresh = new Set(got);
   return got.length;
 }
-const LINK_BASE=(()=>{ try{ if (window.top===window && /^https?:$/.test(location.protocol)) return location.origin+location.pathname; }catch(e){} return 'https://claude.ai/artifact/GJoCEad12piPeGgepGgtqp'; })();
+const LINK_BASE=(()=>{ try{ if (window.top===window && /^https?:$/.test(location.protocol)) return location.origin+location.pathname; }catch(e){} return 'https://geulgame.com/'; })();
 const LINK_VER=1, B32='abcdefghijklmnopqrstuvwxyz234567';
 function b32enc(bytes){ let bits=0,val=0,out=''; for (const b of bytes){ val=(val<<8)|b; bits+=8; while(bits>=5){ out+=B32[(val>>>(bits-5))&31]; bits-=5; } val&=(1<<bits)-1; } if (bits>0) out+=B32[(val<<(5-bits))&31]; return out; }
 function b32dec(str){ let bits=0,val=0; const out=[]; for (const c of str){ const v=B32.indexOf(c); if (v<0) throw new Error('bad link'); val=(val<<5)|v; bits+=5; if (bits>=8){ out.push((val>>>(bits-8))&255); bits-=8; val&=(1<<bits)-1; } } return out; }
@@ -543,12 +543,17 @@ function decodeState(code){
   const vi=()=>{ let n=0,m=1,b; do{ if (i>=by.length) throw new Error('short link'); b=by[i++]; n+=(b&127)*m; m*=128; }while(b&128); return n; };
   const zz=()=>{ const n=vi(); return n%2 ? -(n+1)/2 : n/2; };
   if (vi()!==LINK_VER) throw new Error('old link');
-  const daily=vi()===0, seed=vi();
+  const daily=vi()===0, seed=vi(); if (!Number.isSafeInteger(seed)) throw new Error('bad link');
   const label = daily ? String(seed).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3') : String(seed);
   const drawn=vi(), dumps=vi(), hints=vi(), secs=vi(), done=vi()===1;
-  const JM=[...CONS,...VOWS], nc=vi(), comp=[]; for (let k=0;k<nc;k++) comp.push(JM[vi()]);
-  const nb=vi();
-  const blocks=[]; for (let k=0;k<nb;k++){ const x=zz(), y=zz(), c=vi(); blocks.push({x,y,ch:String.fromCharCode(0xAC00+(c>>1)),extra:c&1}); }
+  const JM=[...CONS,...VOWS], nc=vi(), comp=[];
+  if (nc>200) throw new Error('bad link');
+  for (let k=0;k<nc;k++){ const j=JM[vi()]; if (!j) throw new Error('bad link'); comp.push(j); }
+  const nb=vi(); if (nb>200) throw new Error('bad link');
+  const blocks=[]; for (let k=0;k<nb;k++){
+    const x=zz(), y=zz(), c=vi();
+    if (Math.abs(x)>500 || Math.abs(y)>500 || (c>>1)>=11172) throw new Error('bad link');   // only real Hangul syllables on a sane grid
+    blocks.push({x,y,ch:String.fromCharCode(0xAC00+(c>>1)),extra:c&1}); }
   // rebuild: same shuffle, same draws, then hand out tiles to the blocks by jamo
   const bag=makeBag(label);
   const T={ label, daily, nextId:1, tiles:{}, pool:[], loose:[], blocks:{}, board:{}, trayBlocks:[], seq:[], hints, start:Date.now()-secs*1000, elapsed:secs*1000, done, peels:0, dumps, fromLink:done };
@@ -1558,7 +1563,7 @@ else if (!welcomed) { renderAll(); requestAnimationFrame(centerView); setTimeout
 else { renderAll(); requestAnimationFrame(centerView); }
 window.addEventListener('resize',()=>applyView());
 fetch('glosses.json').then(r=>r.json()).then(m=>{ for (const w in m) if (!GL.has(w)) GL.set(w,m[w]); renderTray(); if ($('#sheetWords').classList.contains('open')) renderWords(); }).catch(()=>{});
-window.__S=()=>S; window.__R=()=>renderAll(); window.__enc=()=>encodeState();
+
 }
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;boot();},()=>{document.querySelector('#status').textContent='Could not load the word list — reload to try again.';});
 </script>
