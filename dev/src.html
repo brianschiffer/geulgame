@@ -46,8 +46,6 @@ header,#tray,.sheet .card{background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .zoom button{width:40px;height:40px;padding:0;font-size:18px;border-radius:12px;box-shadow:0 1px 3px #0001}
 #status{position:absolute;left:10px;top:10px;z-index:3;font-size:13px;background:#fffaf1e8;border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:70%;pointer-events:none}
 .block{position:absolute;width:60px;height:60px;border-radius:10px;background:var(--tile);border:1.5px solid var(--tile-edge);box-shadow:0 3px 0 var(--tile-shadow);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px;font-weight:700;color:var(--ink);touch-action:none;cursor:pointer;transition:box-shadow .15s,background .15s}
-.block.ptl{color:var(--kaki-d);font-size:30px}
-.block.ptl::after{content:'';position:absolute;left:14px;right:14px;top:5px;border-top:2px dotted var(--kaki-d);opacity:.6}
 .track{position:absolute;z-index:8;pointer-events:none;border-radius:2px}
 .track.lane0{background:var(--kaki-d)}
 .track.lane1{background:var(--cons)}
@@ -144,6 +142,7 @@ button.tut-hl,.block.tut-hl{outline-offset:3px;animation-name:tutpb}
 @media(min-width:700px){.sheet{align-items:center}.sheet .card{border-radius:18px}}
 .card h2{margin:-14px -16px 4px;padding:14px 16px 8px;font-size:18px;display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--panel);z-index:3;border-radius:18px 18px 0 0}
 .card h2 .x{margin-left:auto}
+.ptag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;vertical-align:1px}
 .card h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
 .card p{font-size:14px;line-height:1.45;margin:6px 0}
 .wl{list-style:none;padding:0;margin:0}
@@ -228,7 +227,7 @@ kbd{font-family:var(--kfont);background:#fff;border:1px solid var(--line);border
   <p><b>Merge.</b> Drag a tile from your hand onto a block to add it in (가 + ㄴ → 간, 고 + ㅏ → 과). Handy for a leftover consonant or two.</p>
   <h3>Longer lines</h3>
   <p><b>Chains (끝말잇기).</b> 끝말잇기 ("end-word linking") is a classic Korean word game, often played in class or on car rides: each player says a word that starts with the last syllable of the previous word (기차 → 차표 → 표범…). Here a line can be a chain of such words joined on their shared syllable: 사과일기 is 사과 → 과일 → 일기. Chains show two thin tracks inside the tiles (along the bottom for lines across, along the right edge for lines down); the tracks alternate, so each shared syllable is where both run. Tap a chain in 📖 to see each word and its meaning.</p>
-  <p><b>Particles.</b> A word or chain may end with a grammar particle such as 를, 에서 or 도 (사과를, 학교에서). Particles are marked with a dotted line.</p>
+  <p><b>Particles.</b> A word or chain may end with a grammar particle such as 를, 에서 or 도 (사과를, 학교에서). Tap the line in 📖 to see the word and what the particle means.</p>
   <h3>Drawing and getting unstuck</h3>
   <p><b>Peel.</b> When every tile is placed and all lines are valid and connected, you draw 2 new tiles automatically. Empty the basket to win.</p>
   <p><b>Dump.</b> Tap Dump, then a tile. It goes to the compost (out of the game) and you draw 3 new ones, or none once the basket is empty, so you can always finish.</p>
@@ -330,6 +329,15 @@ function lineInfo(w){
   lineCache.set(w,res); return res;
 }
 const chainWords = (w,segs) => segs.map(g=>[...w].slice(g.s,g.e+1).join(''));
+// one-line description of any valid line: word, chain, either + particle
+function lineHTML(w){
+  const li = !isWord(w) && lineInfo(w);
+  if (!li) return `<b>${w}</b> · ${defOf(w)}`;
+  const base = li.plen ? li.base : w, ws = chainWords(base, li.segs);
+  let h = ws.length>1 ? `<b>${ws.join(' → ')}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${ws.length}` : `<b>${base}</b> · ${defOf(base)}`;
+  if (li.plen) h += ` + <b>${li.p}</b> <span class="gl">${P_GLOSS[li.p]}</span> <span class="ptag">particle</span>`;
+  return h;
+}
 const HINTW = DATA.G.filter((x,i)=>x[2]<=3 || i<6000).map(([w,g,s])=>({w,g,need:countAtoms(wordAtoms(w)),n:wordAtoms(w).length}));
 
 // ---------- tile distribution from word data ----------
@@ -895,7 +903,7 @@ function renderBoard(A){
   world.querySelectorAll('.block,.track').forEach(n=>n.remove());
   for (const k in S.board){
     const id=S.board[k], b=S.blocks[id], st=A.state[id];
-    const cls = (st ? (st.bad?'bad':'ok') : 'lone')+(st&&st.ptl&&!st.bad?' ptl':'')+(S.seq.includes('B:'+id)?' anchor':'');
+    const cls = (st ? (st.bad?'bad':'ok') : 'lone')+(S.seq.includes('B:'+id)?' anchor':'');
     const el=blockEl(id,cls); el.style.left=b.pos.x*CELL+2+'px'; el.style.top=b.pos.y*CELL+2+'px';
     world.appendChild(el);
   }
@@ -940,15 +948,12 @@ function renderTray(){
   else if (!S.seq.length) info.innerHTML='Syllables form as you tap · start with a vowel for a free silent ㅇ · tap a board block to use it';
   else if (P.err) info.innerHTML=`<span class="warn">${esc(P.err)}</span>`;
   else if (!P.ok){
-    const pc=P.syls.length>2&&!isWord(P.word)?chainSplit(P.word):null;
-    if (pc){ const ws=chainWords(P.word,pc); info.innerHTML=`<b>${ws.join(' → ')}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${pc.length}`; }
-    else info.innerHTML=`<b>${P.word}</b> · ${defOf(P.word)}`;
+    info.innerHTML = P.syls.length>1 ? lineHTML(P.word) : `<b>${P.word}</b> · ${defOf(P.word)}`;
   }
   else {
     const where = G ? (G.err?`<span class="warn">${G.err}</span>`:'Turn or Place it') : 'tap a square to preview';
     const bt=Object.fromEntries(P.syls.map((x,i)=>[i,x]).filter(([,x])=>x.board).map(([i])=>[i,1]));
-    if (pli){ info.innerHTML=`<b>${pli.base} + ${pli.p}</b> · ${defOf(pli.base)} + <span class="gl">${P_GLOSS[pli.p]}</span> · ${where}`; }
-    else if (pchain){ const ws=chainWords(P.word,pchain); info.innerHTML=`<b>${ws.join(' → ')}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${pchain.length} · ${where}`; }
+    if (pli || pchain) info.innerHTML=`${lineHTML(P.word)} · ${where}`;
     else if (P.syls.length===1) info.innerHTML=`<b>${P.word}</b> · ${GL.get(P.word)?defOf(P.word)+' · ':''}${where}`;
     else if (real) info.innerHTML=`<b>${P.word}</b> · ${defOf(P.word)} · ${scoreOf(P.word,bt)} pts · ${where}`;
     else info.innerHTML=`<b>${P.word}</b> · not in the dictionary · ${where}`;
