@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>글감 · Geulgam</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2219.5%22%20rx%3D%2213.5%22%20ry%3D%2210.5%22%20fill%3D%22%23e8692c%22/%3E%3Cellipse%20cx%3D%2210.5%22%20cy%3D%2216%22%20rx%3D%224.2%22%20ry%3D%222.4%22%20fill%3D%22%23f7a36a%22%20opacity%3D%22.75%22/%3E%3Cpath%20d%3D%22M16%2011.2c-2.2-3.4-6.6-3.6-8.6-1.4%202.6%201.6%205.4%202%208.6%201.4zm0%200c2.2-3.4%206.6-3.6%208.6-1.4-2.6%201.6-5.4%202-8.6%201.4zm0%200c-1.6%201.6-4.6%203.4-7.4%202.6%201.4-2%204.2-3%207.4-2.6zm0%200c1.6%201.6%204.6%203.4%207.4%202.6-1.4-2-4.2-3-7.4-2.6z%22%20fill%3D%22%233d5a3a%22/%3E%3Cpath%20d%3D%22M16%2010.5V5.5%22%20stroke%3D%22%235b4630%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="글감">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5eddc; --ink:#3a2a1c; --muted:#8f7a60; --line:#e6d6bb;
+  --tile:#fffaf0; --tile-edge:#e1cba6; --tile-shadow:#d2b68b;
+  --cons:#3d5a3a; --vow:#c4521f;
+  --kaki:#e8692c; --kaki-d:#c4521f;
+  --ok:#c4521f; --okbg:#fbcfa9; --bad:#6f7d3f; --badbg:#e2e7c6;
+  --accent:#e8692c; --panel:#fffaf1;
+  --kfont:"Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#app{display:flex;flex-direction:column;height:100dvh;height:100vh}
+@supports(height:100dvh){#app{height:100dvh}}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--panel);z-index:5}
+.brand{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:6px;margin-right:auto;white-space:nowrap}
+@media(max-width:480px){.brand .roman{display:none}header button{padding:7px 9px}.stat{padding:0 2px}}
+.brand small{font-weight:600;color:var(--muted);font-size:11px;font-family:system-ui;align-self:flex-end;margin-bottom:4px}
+.brand .roman{font-family:var(--serif);font-size:13px;font-weight:400;color:var(--kaki-d);font-style:italic;align-self:flex-end;margin-bottom:3px}
+.kaki{width:26px;height:26px;flex:none}.stat .kaki{width:15px;height:15px;vertical-align:-2px}
+.win .kaki{width:72px;height:72px;margin-top:6px}
+.stat{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding:0 4px;white-space:nowrap}
+.stat b{color:var(--ink)}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 10px;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--kaki-d);color:#fff}
+button:disabled{opacity:.4}
+#view{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;background-color:var(--bg)}
+#view::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .25  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E")}
+header,#tray,.sheet .card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .12' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)'/%3E%3C/svg%3E")}
+#view.panning{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.zoom button{width:40px;height:40px;padding:0;font-size:18px;border-radius:12px;box-shadow:0 1px 3px #0001}
+#status{position:absolute;left:10px;top:10px;z-index:3;font-size:13px;background:#fffaf1e8;border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:70%;pointer-events:none}
+.block{position:absolute;width:60px;height:60px;border-radius:10px;background:var(--tile);border:1.5px solid var(--tile-edge);box-shadow:0 3px 0 var(--tile-shadow);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px;font-weight:700;color:var(--ink);touch-action:none;cursor:pointer;transition:box-shadow .15s,background .15s}
+.block.ptl{color:var(--kaki-d);font-size:30px}
+.block.ptl::after{content:'';position:absolute;left:14px;right:14px;top:5px;border-top:2px dotted var(--kaki-d);opacity:.6}
+.track{position:absolute;z-index:8;pointer-events:none;border-radius:2px}
+.track.lane0{background:var(--kaki-d)}
+.track.lane1{background:var(--cons)}
+.block.ok{background:radial-gradient(circle at 30% 28%,#fde3cc,var(--okbg) 70%);border-color:#ec9a63;box-shadow:0 3px 0 #d9783f}
+.block.bad{background:var(--badbg);border-color:#a8b47a;box-shadow:0 3px 0 #8c995c;color:#4b5528}
+.block.lone{border-style:dashed}
+.block.sel{outline:3px solid var(--kaki);outline-offset:2px}
+.block.hl{animation:pulse 1s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.9;transform:translate(-50%,-60%) scale(1.1)}
+#drop{position:absolute;width:60px;height:60px;border-radius:10px;border:2px dashed var(--muted);pointer-events:none;display:none}
+#tray{background:var(--panel);border-top:1px solid var(--line);padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:5;touch-action:none}
+#tray.dragover{background-color:#fde3cc}
+.composer{display:flex;align-items:center;gap:6px;min-height:56px}
+.composer button{padding:7px 9px;min-width:40px}
+.wordprev{flex:1;min-width:0;display:flex;gap:4px;align-items:center;overflow-x:auto;min-height:52px;padding:3px 2px 5px;border-radius:12px;border:2px dashed var(--line)}
+.wordprev.has{border-color:transparent}
+.wordprev .ms{flex:none;width:46px;height:46px;border-radius:9px;background:var(--tile);border:1.5px solid var(--tile-edge);box-shadow:0 2px 0 var(--tile-shadow);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink)}
+.wordprev .ms.last{animation:pop .25s}
+.wordprev.word .ms{background:radial-gradient(circle at 30% 28%,#fde3cc,var(--okbg) 70%);border-color:#ec9a63;box-shadow:0 2px 0 #d9783f}
+.wordprev .ms.pend{background:transparent;border-style:dashed;color:var(--muted);box-shadow:none;width:auto;min-width:46px;padding:0 8px;white-space:nowrap;font-size:24px;letter-spacing:2px}
+.wordprev .ph{font-size:13px;color:var(--muted);padding-left:8px;white-space:nowrap}
+#gbar{position:absolute;left:10px;bottom:10px;z-index:4;display:none;align-items:center;gap:6px;background:#fffaf1f2;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 3px 14px #3a2a1c22}
+#gbar.show{display:flex}
+#gword{font-family:var(--serif);font-weight:700;font-size:17px;padding:0 6px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.gblock{position:absolute;width:60px;height:60px;border-radius:10px;border:2px dashed var(--kaki);background:#fde3cca8;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px;font-weight:700;color:#c4521fb0;pointer-events:none;z-index:2;animation:gin .18s ease-out}
+.gblock.cross{background:transparent;color:transparent;border:3px solid var(--kaki)}
+.gblock.clash{border-color:#c2412f;background:#fbe1dbcc;color:#c2412fb0}
+.gblock.start::before{content:"";position:absolute;top:-7px;left:-7px;width:12px;height:12px;border-radius:50%;background:var(--kaki);border:2px solid #fff}
+@keyframes gin{from{opacity:0;transform:scale(.85)}}
+.block.anchor{outline:3px dashed var(--cons);outline-offset:3px}
+.wordprev .ms.anchor{background:transparent;border:2px dashed var(--cons);color:var(--cons);box-shadow:none;position:relative}
+.wordprev .ms.anchor::after{content:"board";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:700 8px/11px system-ui;background:var(--cons);color:#fff;padding:0 4px;border-radius:4px;letter-spacing:.04em}
+.tile.free{border-style:dashed;color:var(--muted);position:relative;background:transparent;box-shadow:none}
+.tile.free small{position:absolute;bottom:1px;font:700 8px system-ui;letter-spacing:.04em;color:var(--muted)}
+.wl li.sec{cursor:default;border-bottom:none;padding:12px 2px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wl li.sec b{font-family:var(--serif);font-size:14px;color:var(--kaki-d);text-transform:none;letter-spacing:0}
+.bigscore{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--kaki-d);margin:2px 0}
+.share{word-break:break-all;font:13px/1.35 var(--kfont);background:#fff8ec;border:1px solid var(--line);border-radius:10px;padding:8px 10px;white-space:pre-wrap;text-align:left;user-select:text;-webkit-user-select:text;margin:6px 0}
+.welcome .col{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.welcome .col button{padding:11px;font-size:15px}
+#tut{position:absolute;left:10px;right:10px;top:10px;z-index:6;display:none;background:#fffaf1f5;border:2px solid var(--kaki);border-radius:14px;padding:10px 12px;box-shadow:0 4px 18px #3a2a1c26}
+#tut.on{display:block}
+#tut .tstep{font:700 11px system-ui;color:var(--kaki-d);letter-spacing:.06em;text-transform:uppercase}
+#tut .ttext{font-size:14.5px;line-height:1.45;margin:3px 0 8px}
+#tut .ttext b{font-family:var(--serif)}
+#tut .tbtns{display:flex;gap:6px}
+#tut .tbtns button{padding:5px 10px;font-size:13px}
+.tut-on #status{display:none}
+.tile.tut-hl{background:#fff1e4}
+button.tut-hl,.block.tut-hl{outline-offset:3px;animation-name:tutpb}
+@keyframes tutpb{50%{outline-color:#f7a36a;outline-offset:6px}}
+.tut-on .toast{top:46%}.tut-on .toast.show{top:48%}
+.tut-hl{animation:tutp 1.1s ease-in-out infinite;outline:3px solid var(--kaki)!important;outline-offset:-3px;z-index:7;position:relative}
+#world .tut-hl, .block.tut-hl{position:absolute}
+@keyframes tutp{50%{outline-color:#f7a36a;outline-offset:-1px}}
+.scoreline{font-family:var(--serif);font-size:14px;color:var(--kaki-d);margin:2px 0 8px}
+.wl .cw{font-family:var(--serif);font-weight:700;color:var(--ink);margin-right:4px}
+.wl .sub{display:block;font-size:11px;color:var(--kaki-d);font-weight:700;margin-top:1px}
+.wl .pts{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--kaki-d);white-space:nowrap;text-align:right;min-width:38px}
+.wl .pts small{font:600 9px system-ui;color:var(--muted);margin-left:2px}
+.hb{color:var(--cons);text-decoration:underline dashed;text-underline-offset:5px;text-decoration-thickness:2px}
+.wl .go{font-size:11px;color:var(--kaki-d);font-weight:700;white-space:nowrap}
+.cinfo{font-size:12.5px;color:var(--muted);min-height:18px;margin:2px 2px 4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.lk{color:var(--kaki-d);font-weight:700;text-decoration:none;white-space:nowrap;font-size:12px}
+.cinfo b{font-family:var(--serif);color:var(--ink);font-size:14px}
+.cinfo .gl{color:var(--kaki-d)}
+.cinfo .warn{color:var(--bad)}
+.preview{width:56px;height:56px;border-radius:12px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:34px;font-weight:700;flex:none;color:var(--muted)}
+.preview.valid{border:1.5px solid var(--tile-edge);background:var(--tile);color:var(--ink);box-shadow:0 3px 0 var(--tile-shadow);cursor:pointer}
+.seq{display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+.hintmsg{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:46px;max-height:160px;overflow-y:auto;padding:2px 0}
+.rowlabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 2px}
+.tile .pv{position:absolute;right:3px;bottom:1px;font:700 9px system-ui;color:var(--muted);opacity:.8}
+.tile{position:relative;width:42px;height:46px;border-radius:9px;background:#fffdf8;border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--kfont);font-size:26px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+.tile.c{color:var(--cons)}.tile.v{color:var(--vow)}
+.tile.used{opacity:.22}
+.ghostT{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-70%) scale(1.15);box-shadow:0 6px 16px #3a2a1c33}
+.block.mergeT{outline:3px dashed var(--kaki);outline-offset:3px}
+#tray.dumping #loose .tile{border-color:var(--kaki);border-style:dashed;animation:wig .35s ease-in-out infinite alternate}
+#tray.dumping #loose .tile.used{opacity:1}
+@keyframes wig{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.tile.inseq{width:34px;height:38px;font-size:21px}
+.tile:active{transform:scale(.94)}
+.tile.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+.tray-blocks .block{position:relative;width:48px;height:48px;font-size:28px;box-shadow:0 2px 0 var(--tile-shadow)}
+.empty{font-size:12px;color:var(--muted);font-style:italic}
+/* panels */
+.sheet{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:#2b241640}
+.sheet.open{display:flex}
+.sheet .card{background:var(--panel);width:100%;max-width:560px;max-height:80vh;border-radius:18px 18px 0 0;padding:14px 16px 20px;overflow:auto;box-shadow:0 -6px 30px #0002}
+@media(min-width:700px){.sheet{align-items:center}.sheet .card{border-radius:18px}}
+.card h2{margin:-14px -16px 4px;padding:14px 16px 8px;font-size:18px;display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--panel);z-index:3;border-radius:18px 18px 0 0}
+.card h2 .x{margin-left:auto}
+.card h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.card p{font-size:14px;line-height:1.45;margin:6px 0}
+.wl{list-style:none;padding:0;margin:0}
+.wl li{display:flex;align-items:baseline;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.wl .k{font-family:var(--serif);font-size:20px;font-weight:700;min-width:64px}
+.wl .e{font-size:14px;color:#4b4230;flex:1}
+.wl .tag{font-size:11px;color:var(--muted);white-space:nowrap}
+.wl .parts{display:none;font-family:var(--kfont);font-size:13px;color:var(--muted);width:100%}
+.wl li.open{flex-wrap:wrap}.wl li.open .parts{display:block}
+.wl li.bad .k{color:var(--bad)}
+.toast{position:fixed;left:50%;top:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s,top .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;top:120px}
+.win{text-align:center}
+.win .big{font-family:var(--serif);font-size:56px;font-weight:700;margin:0;color:var(--kaki-d)}
+.win .sub{font-family:var(--serif);font-size:16px;margin:0 0 6px;color:var(--ink)}
+kbd{font-family:var(--kfont);background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 4px}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1}
+.credit{font-size:11px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><svg class="kaki" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19.5" rx="13.5" ry="10.5" fill="#e8692c"/><ellipse cx="10.5" cy="16" rx="4.2" ry="2.4" fill="#f7a36a" opacity=".75"/><path d="M16 11.2c-2.2-3.4-6.6-3.6-8.6-1.4 2.6 1.6 5.4 2 8.6 1.4zm0 0c2.2-3.4 6.6-3.6 8.6-1.4-2.6 1.6-5.4 2-8.6 1.4zm0 0c-1.6 1.6-4.6 3.4-7.4 2.6 1.4-2 4.2-3 7.4-2.6zm0 0c1.6 1.6 4.6 3.4 7.4 2.6-1.4-2-4.2-3-7.4-2.6z" fill="#3d5a3a"/><path d="M16 10.5V5.5" stroke="#5b4630" stroke-width="2.2" stroke-linecap="round"/></svg><span>글감</span><span class="roman">Geulgam</span><small id="mode">Daily</small></div>
+    <span class="stat" title="Score">★ <b id="score">0</b></span>
+    <span class="stat" title="Pieces left in the basket"><svg class="kaki" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19.5" rx="13.5" ry="10.5" fill="#e8692c"/><ellipse cx="10.5" cy="16" rx="4.2" ry="2.4" fill="#f7a36a" opacity=".75"/><path d="M16 11.2c-2.2-3.4-6.6-3.6-8.6-1.4 2.6 1.6 5.4 2 8.6 1.4zm0 0c2.2-3.4 6.6-3.6 8.6-1.4-2.6 1.6-5.4 2-8.6 1.4zm0 0c-1.6 1.6-4.6 3.4-7.4 2.6 1.4-2 4.2-3 7.4-2.6zm0 0c1.6 1.6 4.6 3.4 7.4 2.6-1.4-2-4.2-3-7.4-2.6z" fill="#3d5a3a"/><path d="M16 10.5V5.5" stroke="#5b4630" stroke-width="2.2" stroke-linecap="round"/></svg> <b id="pool">0</b></span>
+    <button id="btnUndo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button id="btnWords" title="Words on board">📖</button>
+    <button id="btnMenu" title="Menu">☰</button>
+  </header>
+  <div id="view">
+    <div id="tut"><div class="tstep" id="tStep"></div><div class="ttext" id="tText"></div><div class="tbtns"><button id="tNext" class="primary">Next</button><button id="tRestart">Restart</button><button id="tSkip">Skip tutorial</button></div></div>
+    <div id="status">Tap tiles to build a syllable</div>
+    <div id="world"><div id="drop"></div></div>
+    <div id="gbar"><span id="gword"></span><button id="gRot">↻ Turn</button><button id="gOk" class="primary">Place</button><button id="gX" title="Clear this word">✕</button></div>
+    <div class="zoom">
+      <button id="zin">＋</button><button id="zout">－</button><button id="zfit" title="Center">◎</button>
+    </div>
+  </div>
+  <div id="tray">
+    <div class="composer">
+      <div class="wordprev" id="wordprev"></div>
+      <button id="btnBack" title="Undo last tile">⌫</button>
+      <button id="btnHint" title="Hints">💡</button>
+      <button id="btnDump" title="Swap 1 tile for 3">Dump</button>
+    </div>
+    <div class="cinfo" id="cinfo"></div>
+    <div class="row" id="loose"></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheetHint"><div class="card">
+  <h2>💡 Hints <span class="tag" id="hintCount" style="font-size:12px;color:var(--muted);font-weight:500"></span><button class="x" data-close>✕</button></h2>
+  <button id="hBest" class="primary" style="width:100%;margin:6px 0 2px">✨ Best move</button>
+  <p class="hintmsg" id="hintNote"></p>
+  <ul class="wl" id="hintList"></ul>
+</div></div>
+
+<div class="sheet" id="sheetWords"><div class="card">
+  <h2>📖 Words on your board <button class="x" data-close>✕</button></h2>
+  <p class="scoreline" id="scoreLine"></p>
+  <ul class="wl" id="wordList"></ul>
+</div></div>
+
+<div class="sheet" id="sheetMenu"><div class="card">
+  <h2><svg class="kaki" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19.5" rx="13.5" ry="10.5" fill="#e8692c"/><ellipse cx="10.5" cy="16" rx="4.2" ry="2.4" fill="#f7a36a" opacity=".75"/><path d="M16 11.2c-2.2-3.4-6.6-3.6-8.6-1.4 2.6 1.6 5.4 2 8.6 1.4zm0 0c2.2-3.4 6.6-3.6 8.6-1.4-2.6 1.6-5.4 2-8.6 1.4zm0 0c-1.6 1.6-4.6 3.4-7.4 2.6 1.4-2 4.2-3 7.4-2.6zm0 0c1.6 1.6 4.6 3.4 7.4 2.6-1.4-2-4.2-3-7.4-2.6z" fill="#3d5a3a"/><path d="M16 10.5V5.5" stroke="#5b4630" stroke-width="2.2" stroke-linecap="round"/></svg> 글감 · Geulgam <button class="x" data-close>✕</button></h2>
+  <p style="font-family:var(--serif);color:var(--muted);margin-top:0">글감 means <i>material for writing</i>, and 감 is a persimmon. Gather the pieces and build words from them.</p>
+  <div class="seg"><button id="newDaily" class="primary">Today's daily</button><button id="newRandom">Random game</button></div>
+  <button id="newTut" style="width:100%;margin-bottom:6px">Replay the tutorial</button>
+  <button id="shareBoard" style="width:100%;margin-bottom:6px">Copy a link to this board</button>
+  <h3>How to play</h3>
+  <p>Build a connected crossword of Korean words from the jamo in your hand. Use every tile and you draw more; empty the basket to win.</p>
+  <h3>Building words</h3>
+  <p><b>Spell.</b> Tap jamo as you would on a Korean keyboard; syllables form as you go (ㄷ ㅏ ㅁ → 담, then ㅏ → 다마, then ㄴ → 다만). A syllable that starts with a vowel gets its silent ㅇ free (ㅏ → 아). <b>⌫</b> removes the last tile; tapping a faded tile removes that one.</p>
+  <p><b>Combine.</b> Two of the same consonant make a double (ㄱ+ㄱ → ㄲ), two vowels can merge (ㅗ+ㅏ → ㅘ, ㅡ+ㅣ → ㅢ), and two finals can cluster (ㄹ+ㄱ → ㄺ).</p>
+  <p><b>Smart splitting.</b> When taps could split two ways (ㅂ ㅏ ㅇ ㅏ ㄴ → 방안 or 바안), the builder picks whichever is a real word.</p>
+  <p><b>Place.</b> Tap an empty square to preview the word there. <b>↻ Turn</b> (or tap the square again) switches between across and down; then tap <b>Place</b>. If the word crosses a matching block, it reuses that block and keeps your tiles.</p>
+  <h3>Using the board</h3>
+  <p><b>Build on blocks.</b> While spelling, tap a block on the board to use its syllable at that point in your word: first, middle or last (ㅎ ㅏ ㄱ + tap 교 → 학교). Tap the block next to either end, in the same line, to extend the run (사 + the 과 beside it → 사과). Board syllables are dashed and marked <i>board</i>, use no tiles, and pin the word in place. Tap an end block again to let go; tapping an unconnected block switches to it.</p>
+  <p><b>Move and break.</b> Drag a block anywhere on the board. Double-tap it, or drag it onto your hand, to break it back into tiles.</p>
+  <p><b>Merge.</b> Drag a tile from your hand onto a block to add it in (가 + ㄴ → 간, 고 + ㅏ → 과). Handy for a leftover consonant or two.</p>
+  <h3>Longer lines</h3>
+  <p><b>Chains (끝말잇기).</b> 끝말잇기 ("end-word linking") is a classic Korean word game, often played in class or on car rides: each player says a word that starts with the last syllable of the previous word (기차 → 차표 → 표범…). Here a line can be a chain of such words joined on their shared syllable: 사과일기 is 사과 → 과일 → 일기. Chains show two thin tracks inside the tiles (along the bottom for lines across, along the right edge for lines down); the tracks alternate, so each shared syllable is where both run. Tap a chain in 📖 to see each word and its meaning.</p>
+  <p><b>Particles.</b> A word or chain may end with a grammar particle such as 를, 에서 or 도 (사과를, 학교에서). Particles are marked with a dotted line.</p>
+  <h3>Drawing and getting unstuck</h3>
+  <p><b>Peel.</b> When every tile is placed and all lines are valid and connected, you draw 2 new tiles automatically. Empty the basket to win.</p>
+  <p><b>Dump.</b> Tap Dump, then a tile. It goes to the compost (out of the game) and you draw 3 new ones, or none once the basket is empty, so you can always finish.</p>
+  <p><b>Hints.</b> 💡 lists words you can make, with meanings and where they fit; <b>✨ Best move</b> spells the one using the most tiles. Undo (↶) steps back.</p>
+  <h3>Scoring</h3>
+  <p>Each tile is worth 1–5 points (rarer jamo score more), plus 3 for each syllable past two in a word and 5 for each chain link. Each dumped tile costs 3.</p>
+  <h3>Colors</h3>
+  <p><b>Ripe</b> (orange) is a real word. <b>Unripe</b> (green) is not in the dictionary. Dashed blocks are not connected yet.</p>
+  <p class="credit">Words &amp; translations: KEngDic (garfieldnate/kengdic, MPL 2.0) · frequency: FrequencyWords (hermitdave, CC BY-SA 4.0).</p>
+</div></div>
+
+<div class="sheet" id="sheetWelcome"><div class="card win welcome">
+  <svg class="kaki" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19.5" rx="13.5" ry="10.5" fill="#e8692c"/><ellipse cx="10.5" cy="16" rx="4.2" ry="2.4" fill="#f7a36a" opacity=".75"/><path d="M16 11.2c-2.2-3.4-6.6-3.6-8.6-1.4 2.6 1.6 5.4 2 8.6 1.4zm0 0c2.2-3.4 6.6-3.6 8.6-1.4-2.6 1.6-5.4 2-8.6 1.4zm0 0c-1.6 1.6-4.6 3.4-7.4 2.6 1.4-2 4.2-3 7.4-2.6zm0 0c1.6 1.6 4.6 3.4 7.4 2.6-1.4-2-4.2-3-7.4-2.6z" fill="#3d5a3a"/><path d="M16 10.5V5.5" stroke="#5b4630" stroke-width="2.2" stroke-linecap="round"/></svg><div class="big">글감</div><p class="sub">Geulgam · build Korean words from jamo</p>
+  <p style="font-family:var(--serif)">글감 means <i>material for writing</i>, and 감 is a persimmon. Pick jamo from the basket, build syllables, and grow a crossword until the basket is empty.</p>
+  <div class="col"><button id="wTut" class="primary">Play the tutorial</button><button id="wDaily">Today's daily</button><button id="wRandom">Random game</button></div>
+  <p class="credit" id="statsLine"></p>
+</div></div>
+
+<div class="sheet" id="sheetWin"><div class="card win">
+  <svg class="kaki" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19.5" rx="13.5" ry="10.5" fill="#e8692c"/><ellipse cx="10.5" cy="16" rx="4.2" ry="2.4" fill="#f7a36a" opacity=".75"/><path d="M16 11.2c-2.2-3.4-6.6-3.6-8.6-1.4 2.6 1.6 5.4 2 8.6 1.4zm0 0c2.2-3.4 6.6-3.6 8.6-1.4-2.6 1.6-5.4 2-8.6 1.4zm0 0c-1.6 1.6-4.6 3.4-7.4 2.6 1.4-2 4.2-3 7.4-2.6zm0 0c1.6 1.6 4.6 3.4 7.4 2.6-1.4-2-4.2-3-7.4-2.6z" fill="#3d5a3a"/><path d="M16 10.5V5.5" stroke="#5b4630" stroke-width="2.2" stroke-linecap="round"/></svg><div class="big">글감!</div><p class="sub">감 잡았다! You've got the knack.</p>
+  <p class="bigscore" id="winScore"></p>
+  <p class="scoreline" id="winBreak"></p>
+  <p id="winText"></p>
+  <pre class="share" id="shareText"></pre>
+  <button id="btnShare" style="width:100%;margin:4px 0 8px">Copy result and link</button>
+  <ul class="wl" id="winWords" style="text-align:left"></ul>
+  <div class="seg"><button id="winRandom" class="primary">Play again</button><button data-close>Admire board</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ---------- Hangul core (shared by game + tests) ----------
+const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+const JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const CONS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const VOWS = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ','ㅐ','ㅔ'];
+const SPLIT = { // compound -> atoms
+  'ㄲ':['ㄱ','ㄱ'],'ㄸ':['ㄷ','ㄷ'],'ㅃ':['ㅂ','ㅂ'],'ㅆ':['ㅅ','ㅅ'],'ㅉ':['ㅈ','ㅈ'],
+  'ㅘ':['ㅗ','ㅏ'],'ㅙ':['ㅗ','ㅐ'],'ㅚ':['ㅗ','ㅣ'],'ㅝ':['ㅜ','ㅓ'],'ㅞ':['ㅜ','ㅔ'],'ㅟ':['ㅜ','ㅣ'],'ㅢ':['ㅡ','ㅣ'],'ㅒ':['ㅑ','ㅣ'],'ㅖ':['ㅕ','ㅣ'],
+  'ㄳ':['ㄱ','ㅅ'],'ㄵ':['ㄴ','ㅈ'],'ㄶ':['ㄴ','ㅎ'],'ㄺ':['ㄹ','ㄱ'],'ㄻ':['ㄹ','ㅁ'],'ㄼ':['ㄹ','ㅂ'],'ㄽ':['ㄹ','ㅅ'],'ㄾ':['ㄹ','ㅌ'],'ㄿ':['ㄹ','ㅍ'],'ㅀ':['ㄹ','ㅎ'],'ㅄ':['ㅂ','ㅅ']
+};
+const JOIN = {}; for (const [k,[a,b]] of Object.entries(SPLIT)) { JOIN[a+b]=k; if(!JOIN[b+a]) JOIN[b+a]=k; }
+const isCons = j => CONS.includes(j), isVow = j => VOWS.includes(j);
+const atomsOf = j => SPLIT[j] || [j];
+
+function decompose(ch){
+  const c = ch.charCodeAt(0)-0xAC00; if (c<0||c>11171) return null;
+  return [CHO[Math.floor(c/588)], JUNG[Math.floor((c%588)/28)], JONG[c%28]];
+}
+// atoms needed to build a syllable; initial ㅇ is free (silent)
+function syllableAtoms(ch){
+  const [c,v,f] = decompose(ch);
+  const out = [];
+  if (c!=='ㅇ') out.push(...atomsOf(c));
+  out.push(...atomsOf(v));
+  if (f) out.push(...atomsOf(f));
+  return out;
+}
+// compose ordered list of basic jamo -> {ch, silent} or {err}
+function compose(js){
+  let i=0; const n=js.length, lead=[], vow=[], tail=[];
+  while(i<n && isCons(js[i])) lead.push(js[i++]);
+  while(i<n && isVow(js[i])) vow.push(js[i++]);
+  while(i<n && isCons(js[i])) tail.push(js[i++]);
+  if (!n) return {err:'Tap tiles to build a syllable'};
+  if (i<n) return {err:'Order: first consonant → vowel → final'};
+  if (!vow.length) return {err:'Add a vowel'};
+  let cho, silent=false;
+  if (lead.length===0){ cho='ㅇ'; silent=true; }
+  else if (lead.length===1) cho=lead[0];
+  else if (lead.length===2 && lead[0]===lead[1] && CHO.includes(JOIN[lead[0]+lead[1]])) cho=JOIN[lead[0]+lead[1]];
+  else return {err: lead.length===2 ? `${lead.join('+')} can't start a syllable` : 'Too many first consonants'};
+  let jung;
+  if (vow.length===1) jung=vow[0];
+  else if (vow.length===2 && JUNG.includes(JOIN[vow[0]+vow[1]])) jung=JOIN[vow[0]+vow[1]];
+  else return {err:`${vow.join('+')} isn't a vowel`};
+  let jong='';
+  if (tail.length===1) jong=tail[0];
+  else if (tail.length===2){ jong=JOIN[tail[0]+tail[1]]; if(!jong||!JONG.includes(jong)) return {err:`${tail.join('+')} isn't a final`}; }
+  else if (tail.length>2) return {err:'Too many final consonants'};
+  const code = 0xAC00 + (CHO.indexOf(cho)*21 + JUNG.indexOf(jung))*28 + JONG.indexOf(jong);
+  return {ch:String.fromCharCode(code), silent};
+}
+// IME-style: split a tapped jamo stream into syllables.
+// Returns {syls:[{ch, idx:[positions], silent}], err}
+function segment(js, choice){
+  choice=choice||new Map(); const amb=[];
+  const n=js.length; if(!n) return {syls:[], err:null};
+  // runs of consonants / vowels
+  const runs=[]; for(let i=0;i<n;i++){ const t=isVow(js[i])?'V':'C'; if(runs.length&&runs[runs.length-1].t===t) runs[runs.length-1].ix.push(i); else runs.push({t,ix:[i]}); }
+  const groups=[]; let lead=[], err=null; // groups: {lead:[], vow:[], fin:[]}
+  for(let r=0;r<runs.length;r++){
+    const run=runs[r], next=runs[r+1];
+    if(run.t==='C'){
+      if(!groups.length){ // before first vowel
+        if(!next){ err='Add a vowel'; lead=run.ix; break; }
+        lead=run.ix; continue;
+      }
+      const prev=groups[groups.length-1];
+      if(!next){
+        // trailing consonants: keep the longest valid final, the rest wait for a vowel (깈 + ㅇ → 깈, ㅇ…)
+        const jn=run.ix.length>=2 && JOIN[js[run.ix[0]]+js[run.ix[1]]], two=!!jn && JONG.includes(jn);
+        const k=two?2:1;
+        prev.fin=run.ix.slice(0,k);
+        if(run.ix.length>k){ lead=run.ix.slice(k); err='Add a vowel'; }
+        continue;
+      }
+      // followed by a vowel. Options: 1 = last consonant starts the next syllable (keyboard default),
+      // 0 = all stay as final and the next syllable gets a silent ㅇ, 2 = last two form a double initial
+      const m=run.ix.length;
+      const restOk=k=>{ const fin=run.ix.slice(0,m-k).map(i=>js[i]); return fin.length===0 || fin.length===1 || (fin.length===2 && JONG.includes(JOIN[fin[0]+fin[1]]||'')); };
+      const opts=[];
+      if(restOk(1)) opts.push(1);
+      if(restOk(0)) opts.push(0);
+      if(m>=2 && js[run.ix[m-1]]===js[run.ix[m-2]] && CHO.includes(JOIN[js[run.ix[m-1]]+js[run.ix[m-1]]]||'') && restOk(2)) opts.push(2);
+      let take = opts.length ? opts[0] : 1;
+      if(choice.has(r) && opts.includes(choice.get(r))) take=choice.get(r);
+      if(opts.length>1) amb.push({r,opts});
+      prev.fin=run.ix.slice(0,m-take); lead=run.ix.slice(m-take);
+    } else {
+      // vowels: pair greedily when they combine
+      const ix=run.ix; let k=0, first=true;
+      while(k<ix.length){
+        let v=[ix[k]];
+        if(k+1<ix.length && JUNG.includes(JOIN[js[ix[k]]+js[ix[k+1]]]||'')) v=[ix[k],ix[k+1]];
+        groups.push({lead:first?lead:[], vow:v, fin:[]}); first=false; lead=[]; k+=v.length;
+      }
+    }
+  }
+  const syls=[];
+  for(const g of groups){
+    const idx=[...g.lead,...g.vow,...g.fin];
+    const r=compose(idx.map(i=>js[i]));
+    if(!r.ch){ err=r.err; break; }
+    syls.push({ch:r.ch, idx, silent:r.silent});
+  }
+  return {syls, err, amb, pending: lead.length&&err==='Add a vowel' ? lead : null};
+}
+function countAtoms(list){ const m={}; for(const a of list) m[a]=(m[a]||0)+1; return m; }
+function wordAtoms(w){ const out=[]; for(const ch of w) out.push(...syllableAtoms(ch)); return out; }
+function fits(need, have){ for(const k in need) if((have[k]||0)<need[k]) return false; return true; }
+
+
+let DATA;
+function boot(){
+'use strict';
+const $ = s => document.querySelector(s);
+const CELL = 64, START = 20, PEEL = 2, TOTAL = 130;
+
+// ---------- dictionary ----------
+const GL = new Map(); for (const [w,g] of DATA.G) GL.set(w,g);
+const VALID = new Set(DATA.V.split(' '));
+const isWord = w => GL.has(w) || VALID.has(w);
+// A line is valid if it's one word, or a chain of words where each starts on the last syllable of the one before
+// (사과일기 = 사과 → 과일 → 일기). Returns [{s,e}] syllable spans, fewest links first; null if neither.
+const chainCache = new Map();
+function chainSplit(w){
+  if (chainCache.has(w)) return chainCache.get(w);
+  const syl=[...w], n=syl.length; let res=null;
+  if (n>=2 && isWord(w)) res=[{s:0,e:n-1}];
+  else if (n>=3){
+    const best=new Array(n).fill(Infinity), start=new Array(n);
+    for (let e=1;e<n;e++) if (isWord(syl.slice(0,e+1).join(''))){ best[e]=1; start[e]=0; }
+    for (let e=1;e<n;e++){
+      if (best[e]===Infinity) continue;
+      for (let f=e+1;f<n;f++) if (best[e]+1<best[f] && isWord(syl.slice(e,f+1).join(''))){ best[f]=best[e]+1; start[f]=e; }
+    }
+    if (best[n-1]<Infinity){
+      res=[]; let f=n-1;
+      while (true){ const st=start[f]; res.unshift({s:st,e:f}); if (best[f]===1) break; f=st; }
+    }
+  }
+  chainCache.set(w,res); return res;
+}
+const LK = w => `<a class="lk" href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(w)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">look up ↗</a>`;
+const defOf = w => GL.get(w) ? `<span class="gl">${esc(GL.get(w))}</span>` : (isWord(w) ? 'no definition' : 'not in the dictionary');
+// particles allowed on the end of a line: 사과를, 학교에서
+const P_INV='에 에서 에게 한테 의 도 만 까지 부터 처럼 보다 마다 조차 하고 께서 에는 에도 에서는 에서도 까지는 부터는 만큼 밖에 에게서 한테서'.split(' ');
+const P_PAIR=[['을','를'],['이','가'],['은','는'],['과','와'],['이나','나'],['이랑','랑'],['으로','로'],['으로는','로는'],['이라도','라도'],['이란','란']];
+const P_GLOSS={'을':'object marker','를':'object marker','이':'subject marker','가':'subject marker','은':'topic marker','는':'topic marker','과':'and, with','와':'and, with',
+  '에':'at, to','에서':'at, from','에게':'to (someone)','한테':'to (someone)','에게서':'from (someone)','한테서':'from (someone)','의':"'s",'도':'also','만':'only','까지':'until, even','부터':'from',
+  '처럼':'like','보다':'than','마다':'every','조차':'even','하고':'and, with','께서':'subject (honorific)','에는':'at (topic)','에도':'at … too','에서는':'at (topic)','에서도':'at … too',
+  '까지는':'until (topic)','부터는':'from (topic)','만큼':'as much as','밖에':'only, except','이나':'or','나':'or','이랑':'and, with','랑':'and, with','으로':'by, toward','로':'by, toward',
+  '으로는':'by (topic)','로는':'by (topic)','이라도':'even (if it is)','라도':'even (if it is)','이란':'called, as for','란':'called, as for'};
+function particleFits(base,p){
+  const fin=decompose([...base].pop())[2];
+  if (P_INV.includes(p)) return true;
+  for (const [b,n] of P_PAIR){
+    const ro=b.startsWith('으로');
+    if (p===b) return ro ? (fin!=='' && fin!=='ㄹ') : fin!=='';
+    if (p===n) return ro ? (fin==='' || fin==='ㄹ') : fin==='';
+  }
+  return false;
+}
+// everything a line can be: a word, a chain, either one plus a particle. {segs, plen, p} or null
+const lineCache=new Map();
+function lineInfo(w){
+  if (lineCache.has(w)) return lineCache.get(w);
+  let res=null; const segs=chainSplit(w);
+  if (segs) res={segs, plen:0};
+  else {
+    const syl=[...w];
+    for (let k=1;k<=3 && syl.length-k>=2 && !res;k++){
+      const base=syl.slice(0,-k).join(''), p=syl.slice(-k).join('');
+      if (!P_GLOSS[p] || !particleFits(base,p)) continue;
+      const bs=chainSplit(base); if (bs) res={segs:bs, plen:k, p, base};
+    }
+  }
+  lineCache.set(w,res); return res;
+}
+const chainWords = (w,segs) => segs.map(g=>[...w].slice(g.s,g.e+1).join(''));
+const HINTW = DATA.G.filter((x,i)=>x[2]<=3 || i<6000).map(([w,g,s])=>({w,g,need:countAtoms(wordAtoms(w)),n:wordAtoms(w).length}));
+
+// ---------- tile distribution from word data ----------
+function distribution(){
+  const freq = {}; for (const a of [...CONS,...VOWS]) freq[a]=0;
+  for (const [w,,s] of DATA.G.slice(0,5000)) if (s<=3) for (const a of wordAtoms(w)) if (a in freq) freq[a]++;
+  for (const v of VOWS) freq[v]*=1.4;          // every syllable needs a vowel: stock more of them
+  const sum = Object.values(freq).reduce((a,b)=>a+b,0);
+  const dist = {}; let total=0;
+  for (const a in freq){ dist[a]=Math.max(1, Math.round(freq[a]/sum*TOTAL)); total+=dist[a]; }
+  dist['ㄷ']=Math.max(1,Math.round(dist['ㄷ']*0.6));   // 다-endings inflate ㄷ in the word list
+  return dist;
+}
+const DIST = distribution();
+// point value per jamo: rarer in the basket = worth more
+const VAL = {}; for (const a in DIST){ const c=DIST[a]; VAL[a] = c>=10?1 : c>=6?2 : c>=4?3 : c>=3?4 : 5; }
+const sylScore = ch => syllableAtoms(ch).reduce((t,a)=>t+(VAL[a]||0),0);
+const scoreOf = (w, toks={}) => [...w].reduce((t,ch,i)=> i in toks ? t : t+sylScore(ch), 0);
+
+// ---------- rng ----------
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash = s => { let h=2166136261; for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);} return h>>>0; };
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+
+// ---------- state ----------
+let S;
+let undoStack=[];
+function snap(){ undoStack.push(JSON.stringify({...S, fresh:undefined})); if (undoStack.length>40) undoStack.shift(); }
+function makeBag(label){
+  const rnd = mulberry(hash('hbg'+label));
+  const bag=[]; for (const a in DIST) for(let i=0;i<DIST[a];i++) bag.push(a);
+  for (let i=bag.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
+  return bag;
+}
+function newGame(seedLabel){
+  undoStack=[];
+  const daily = seedLabel==='daily';
+  const label = daily ? today() : String(Math.floor(Math.random()*1e9));
+  const bag=makeBag(label);
+  S = { label, daily, nextId:1, tiles:{}, pool:[], loose:[], blocks:{}, board:{}, trayBlocks:[], seq:[], hints:0, start:Date.now(), elapsed:0, done:false, peels:0, dumps:0 };
+  for (const j of bag){ const id=S.nextId++; S.tiles[id]=j; S.pool.push(id); }
+  draw(START, false);
+  view.s=1; centerView();
+  save(); renderAll();
+  toast(daily ? `Daily ${label} — go!` : 'New game — go!');
+}
+function draw(n, anim=true){
+  const got=[]; for(let i=0;i<n && S.pool.length;i++){ const id=S.pool.pop(); S.loose.push(id); got.push(id); }
+  if (anim) S.fresh = new Set(got);
+  return got.length;
+}
+const LINK_BASE=(()=>{ try{ if (window.top===window && /^https?:$/.test(location.protocol)) return location.origin+location.pathname; }catch(e){} return 'https://claude.ai/artifact/GJoCEad12piPeGgepGgtqp'; })();
+const LINK_VER=1, B32='abcdefghijklmnopqrstuvwxyz234567';
+function b32enc(bytes){ let bits=0,val=0,out=''; for (const b of bytes){ val=(val<<8)|b; bits+=8; while(bits>=5){ out+=B32[(val>>>(bits-5))&31]; bits-=5; } val&=(1<<bits)-1; } if (bits>0) out+=B32[(val<<(5-bits))&31]; return out; }
+function b32dec(str){ let bits=0,val=0; const out=[]; for (const c of str){ const v=B32.indexOf(c); if (v<0) throw new Error('bad link'); val=(val<<5)|v; bits+=5; if (bits>=8){ out.push((val>>>(bits-8))&255); bits-=8; val&=(1<<bits)-1; } } return out; }
+function encodeState(st, noTime){
+  const S0=S; if (st) S=st;
+  try{ return encodeInner(noTime); } finally { S=S0; }
+}
+function encodeInner(noTime){
+  if (!S || S.tut!=null) return null;
+  const out=[]; const vi=n=>{ n=Math.max(0,Math.floor(n)); while(n>127){ out.push((n&127)|128); n=Math.floor(n/128); } out.push(n); };
+  const zz=n=>vi(n>=0?n*2:-n*2-1);
+  const total=Object.keys(S.tiles).length;
+  vi(LINK_VER); vi(S.daily?0:1); vi(S.daily?+S.label.replace(/-/g,''):+S.label);
+  vi(total-S.pool.length); vi(S.dumps); vi(S.hints); vi(noTime?0:(S.done?S.elapsed:Date.now()-S.start)/1000); vi(S.done?1:0);
+  const JM=[...CONS,...VOWS], onBoard=new Set(), inHand=new Set(S.loose), poolSet=new Set(S.pool);
+  for (const k in S.board) for (const t of S.blocks[S.board[k]].tiles) onBoard.add(t);
+  const comp=Object.keys(S.tiles).map(Number).filter(id=>!poolSet.has(id) && !onBoard.has(id) && !inHand.has(id));
+  vi(comp.length); for (const id of comp) vi(JM.indexOf(S.tiles[id]));
+  const ks=Object.keys(S.board); vi(ks.length);
+  const ps=ks.map(k=>k.split(',').map(Number)), x0=Math.min(0,...ps.map(p=>p[0])), y0=Math.min(0,...ps.map(p=>p[1]));
+  for (const k of ks){
+    const b=S.blocks[S.board[k]], [x,y]=k.split(',').map(Number);
+    const extra=b.tiles.length-syllableAtoms(b.ch).length;           // 1 when the syllable used a real ㅇ tile as its initial
+    zz(x); zz(y); vi((b.ch.charCodeAt(0)-0xAC00)*2+(extra>0?1:0));
+  }
+  return 'g'+b32enc(out);
+}
+function decodeState(code){
+  if (!code || code[0]!=='g') return null;
+  const by=b32dec(code.slice(1)); let i=0;
+  const vi=()=>{ let n=0,m=1,b; do{ if (i>=by.length) throw new Error('short link'); b=by[i++]; n+=(b&127)*m; m*=128; }while(b&128); return n; };
+  const zz=()=>{ const n=vi(); return n%2 ? -(n+1)/2 : n/2; };
+  if (vi()!==LINK_VER) throw new Error('old link');
+  const daily=vi()===0, seed=vi();
+  const label = daily ? String(seed).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3') : String(seed);
+  const drawn=vi(), dumps=vi(), hints=vi(), secs=vi(), done=vi()===1;
+  const JM=[...CONS,...VOWS], nc=vi(), comp=[]; for (let k=0;k<nc;k++) comp.push(JM[vi()]);
+  const nb=vi();
+  const blocks=[]; for (let k=0;k<nb;k++){ const x=zz(), y=zz(), c=vi(); blocks.push({x,y,ch:String.fromCharCode(0xAC00+(c>>1)),extra:c&1}); }
+  // rebuild: same shuffle, same draws, then hand out tiles to the blocks by jamo
+  const bag=makeBag(label);
+  const T={ label, daily, nextId:1, tiles:{}, pool:[], loose:[], blocks:{}, board:{}, trayBlocks:[], seq:[], hints, start:Date.now()-secs*1000, elapsed:secs*1000, done, peels:0, dumps, fromLink:done };
+  for (const j of bag){ const id=T.nextId++; T.tiles[id]=j; T.pool.push(id); }
+  if (drawn>T.pool.length) throw new Error('bad draw count');
+  const avail={}; for (let k=0;k<drawn;k++){ const id=T.pool.pop(); (avail[T.tiles[id]]=avail[T.tiles[id]]||[]).push(id); }
+  const take=j=>{ const a=avail[j]; if (!a||!a.length) throw new Error('tiles do not add up'); return a.shift(); };
+  for (const b of blocks){
+    const atoms=[...(b.extra?['ㅇ']:[]), ...syllableAtoms(b.ch)];
+    const id='b'+(T.nextId++); T.blocks[id]={ch:b.ch, tiles:atoms.map(take), pos:{x:b.x,y:b.y}}; T.board[b.x+','+b.y]=id;
+  }
+  for (const j of comp) take(j);                                   // composted tiles leave the game
+  const rest=[]; for (const j in avail) rest.push(...avail[j]);    // everything else drawn is in your hand
+  T.loose = rest;
+  return T;
+}
+let hashTimer=null, myHash='';
+function syncHash(){
+  clearTimeout(hashTimer);
+  hashTimer=setTimeout(()=>{
+    const code=encodeState(); if (!code || location.hash.slice(1)===code) return;
+    myHash=code;
+    try{ history.replaceState(null,'','#'+code); }catch(e){ try{ location.hash=code; }catch(e2){} }
+  },300);
+}
+const shareLink=()=>{ const c=encodeState(); return c ? LINK_BASE+'#'+c : LINK_BASE; };
+function save(){ try{ localStorage.setItem('hbg-state', JSON.stringify({...S, fresh:undefined, elapsed: S.done?S.elapsed:Date.now()-S.start})); }catch(e){} syncHash(); }
+function load(){
+  try{
+    const o = JSON.parse(localStorage.getItem('hbg-state')||'null');
+    if (!o || !o.tiles) return false;
+    S=o; S.start = Date.now()-(o.elapsed||0);
+    for (const id of S.trayBlocks||[]){ const b=S.blocks[id]; if (b){ S.loose.push(...b.tiles); delete S.blocks[id]; } }
+    S.trayBlocks=[];
+    return true;
+  }catch(e){ return false; }
+}
+
+// ---------- composer ----------
+// S.seq items: tile id, 'F' (free silent ㅇ), or 'B:<blockId>' (a syllable borrowed from a board block)
+const isTok = x => typeof x==='string' && x.startsWith('B:');
+const tokId = x => x.slice(2);
+let mghost=null;   // manual preview {cell,dir}, used when the word has no board syllables
+function cleanSeq(){ S.seq=S.seq.filter(x=>!isTok(x) || (S.blocks[tokId(x)] && S.blocks[tokId(x)].pos)); if(!S.seq.some(isTok)) S.tokDir=null; }
+function boardToks(){ return S.seq.filter(isTok).map(tokId); }
+function tapTile(id){
+  if (S.done) return;
+  if (dumpMode){ doDump(id); return; }
+  const k = S.seq.indexOf(id);
+  if (k>=0) S.seq.splice(k,1); else S.seq.push(id);
+  renderTray();
+}
+const jamoAt = i => S.seq[i]==='F'?'ㅇ':S.tiles[S.seq[i]];
+function runsOf(){
+  const runs=[];
+  S.seq.forEach((x,i)=>{ if(isTok(x)) runs.push({tok:tokId(x)}); else { const l=runs[runs.length-1]; if(l&&l.ix) l.ix.push(i); else runs.push({ix:[i]}); } });
+  return runs;
+}
+// parse the builder into syllables: typed runs go through the IME, board syllables stay fixed
+function parse(){
+  cleanSeq();
+  const runs=runsOf();
+  const segs=runs.map(r=>r.tok?null:segment(r.ix.map(jamoAt)));
+  const build=()=>{
+    const syls=[]; let err=null, pending=null;
+    runs.forEach((r,ri)=>{
+      if (err) return;
+      if (r.tok){ syls.push({ch:S.blocks[r.tok].ch, idx:[], board:r.tok}); return; }
+      const sg=segs[ri];
+      for (const sy of sg.syls) syls.push({ch:sy.ch, idx:sy.idx.map(i=>r.ix[i])});
+      if (sg.err){ err=sg.err; if (ri===runs.length-1 && sg.pending) pending=sg.pending.map(i=>r.ix[i]); }
+    });
+    return {syls,err,pending};
+  };
+  let B=build();
+  // ambiguous splits (방안/바안, 아까/악가): pick the reading that is a real word, changing as little as possible
+  const amb=[]; segs.forEach((sg,ri)=>{ if(sg&&sg.amb) sg.amb.forEach(a=>amb.push({ri,r:a.r,opts:a.opts})); });
+  if (amb.length && amb.length<=6 && !B.err && !isWord(B.syls.map(x=>x.ch).join(''))){
+    const orig=segs.slice(); let best=null, bestCost=1e9;
+    const total=amb.reduce((t,a)=>t*a.opts.length,1);
+    for (let c=1;c<total;c++){
+      let x=c, cost=0; const choices=runs.map(()=>new Map());
+      for (const a of amb){ const o=x%a.opts.length; x=Math.floor(x/a.opts.length); if(o){ cost++; choices[a.ri].set(a.r,a.opts[o]); } }
+      if (cost>=bestCost) continue;
+      runs.forEach((r,ri)=>{ if(!r.tok) segs[ri]=segment(r.ix.map(jamoAt),choices[ri]); });
+      const B2=build();
+      if (!B2.err && isWord(B2.syls.map(x=>x.ch).join(''))){ best=B2; bestCost=cost; }
+      orig.forEach((v,i)=>segs[i]=v);
+    }
+    if (best) B=best;
+  }
+  const word=B.syls.map(x=>x.ch).join('');
+  const fresh=B.syls.filter(x=>!x.board).length, toks=B.syls.length-fresh;
+  return {...B, word, fresh, toks, ok: fresh>0 && !B.err};
+}
+const realTiles = idx => idx.map(i=>S.seq[i]).filter(t=>t!=='F');
+function makeBlocks(){
+  const P=parse(); if (!P.ok) return [];
+  snap();
+  const ids=[];
+  for (const sy of P.syls){
+    if (sy.board) continue;
+    const id='b'+(S.nextId++);
+    S.blocks[id]={ch:sy.ch,tiles:realTiles(sy.idx),pos:null}; ids.push(id);
+  }
+  S.loose=S.loose.filter(t=>!S.seq.includes(t)); S.seq=[]; mghost=null; S.tokDir=null;
+  return ids;
+}
+// lay the word on the board; syllable k lands on `cell`
+function placeWord(cell, dir, k){
+  const P=parse(); if (!P.ok) return false;
+  const d = dir==='↓'?[0,1]:[1,0];
+  const plan=P.syls.map((sy,i)=>{ const pos={x:cell.x+(i-k)*d[0], y:cell.y+(i-k)*d[1]}; return {sy,pos,occ:S.board[key(pos)]}; });
+  for (const p of plan) if (p.occ && S.blocks[p.occ].ch!==p.sy.ch){ status(`Doesn't fit: ${S.blocks[p.occ].ch} is in the way`, true); return false; }
+  if (plan.every(p=>p.occ)){ status('That word is already there', true); return false; }
+  snap();
+  const used=[]; let crossed=0;
+  for (const p of plan){
+    if (p.occ){ if(!p.sy.board) crossed++; continue; }
+    const id='b'+(S.nextId++); const tiles=realTiles(p.sy.idx); used.push(...tiles);
+    S.blocks[id]={ch:p.sy.ch,tiles,pos:null}; placeBlock(id,p.pos);
+  }
+  S.loose=S.loose.filter(t=>!used.includes(t)); S.seq=[]; sel=null; mghost=null; S.tokDir=null;
+  if (crossed) toast(`Crossed ${crossed} block${crossed>1?'s':''}: those tiles stay in hand`);
+  afterChange(); return true;
+}
+function autoDir(id){
+  const p=S.blocks[id].pos; const at=(x,y)=>S.board[x+','+y];
+  const h=at(p.x-1,p.y)||at(p.x+1,p.y), v=at(p.x,p.y-1)||at(p.x,p.y+1);
+  if (h && !v) return '↓'; if (v && !h) return '→'; return S.dir||'→';
+}
+// where the word would go: pinned by its board syllables, or by a tapped square
+function currentGhost(P){
+  P=P||parse(); if (!P.syls.length) return null;
+  const toks=P.syls.map((sy,i)=>({sy,i})).filter(o=>o.sy.board);
+  if (!toks.length) return mghost ? {cell:mghost.cell,k:0,dir:mghost.dir,turn:true} : null;
+  const p0=S.blocks[toks[0].sy.board].pos;
+  if (toks.length===1) return {cell:p0,k:toks[0].i,dir:S.tokDir||autoDir(toks[0].sy.board),turn:true};
+  const p1=S.blocks[toks[1].sy.board].pos, di=toks[1].i-toks[0].i; let dir=null;
+  if (p1.y===p0.y && p1.x-p0.x===di) dir='→'; else if (p1.x===p0.x && p1.y-p0.y===di) dir='↓';
+  if (dir) for (const o of toks.slice(2)){ const p=S.blocks[o.sy.board].pos, dd=o.i-toks[0].i; if (dir==='→' ? (p.y!==p0.y||p.x-p0.x!==dd) : (p.x!==p0.x||p.y-p0.y!==dd)) dir=null; }
+  return dir ? {cell:p0,k:toks[0].i,dir,turn:false} : {cell:p0,k:toks[0].i,dir:S.tokDir||'→',turn:false,err:"Those board blocks don't line up for this word"};
+}
+function ghostPlan(G,P){
+  const d=G.dir==='↓'?[0,1]:[1,0];
+  return P.syls.map((sy,i)=>{ const pos={x:G.cell.x+(i-G.k)*d[0], y:G.cell.y+(i-G.k)*d[1]}; const occ=S.board[key(pos)]; return {sy,pos,occ,clash:!!occ&&S.blocks[occ].ch!==sy.ch}; });
+}
+function renderGhost(){
+  world.querySelectorAll('.gblock').forEach(n=>n.remove());
+  const bar=$('#gbar'), P=parse(), G=currentGhost(P);
+  if (!G){ bar.classList.remove('show'); return; }
+  const plan=ghostPlan(G,P), clash=plan.some(p=>p.clash);
+  plan.forEach((p,i)=>{
+    const el=document.createElement('div');
+    el.className='gblock'+(p.clash||G.err?' clash':p.occ?' cross':'')+(i===0?' start':'');
+    el.textContent=p.sy.ch; el.style.left=p.pos.x*CELL+2+'px'; el.style.top=p.pos.y*CELL+2+'px';
+    world.appendChild(el);
+  });
+  $('#gword').textContent=(P.word||'…')+(G.dir==='↓'?' ↓':' →');
+  $('#gOk').disabled=!P.ok||clash||!!G.err||plan.every(p=>p.occ);
+  $('#gRot').disabled=!G.turn;
+  bar.classList.add('show');
+}
+function turnGhost(){
+  const G=currentGhost(); if(!G) return;
+  if (!G.turn){ status('Direction is set by the board blocks in your word'); return; }
+  const nd=G.dir==='↓'?'→':'↓';
+  if (boardToks().length) S.tokDir=nd; else { mghost.dir=nd; S.dir=nd; }
+  renderTray();
+}
+function clearPreview(){ S.seq=[]; S.tokDir=null; mghost=null; renderBoard(); renderTray(); }
+function breakBlock(id){
+  const b = S.blocks[id]; if(!b) return;
+  snap();
+  if (b.pos) delete S.board[key(b.pos)]; else S.trayBlocks = S.trayBlocks.filter(x=>x!==id);
+  S.loose.push(...b.tiles); S.fresh = new Set(b.tiles);
+  delete S.blocks[id]; if (sel===id) sel=null;
+  afterChange();
+}
+
+// ---------- board ----------
+const key = p => p.x+','+p.y;
+function placeBlock(id, cell){
+  const b = S.blocks[id]; const k = key(cell);
+  const occ = S.board[k];
+  if (occ === id) return true;
+  if (occ){
+    if (!b.pos) return false;            // tray -> occupied: refuse
+    const o = S.blocks[occ];             // board -> occupied: swap
+    o.pos = {...b.pos}; S.board[key(o.pos)] = occ;
+  } else if (b.pos) delete S.board[key(b.pos)];
+  if (!b.pos) S.trayBlocks = S.trayBlocks.filter(x=>x!==id);
+  b.pos = {...cell}; S.board[k] = id;
+  return true;
+}
+function toTray(id){
+  const b=S.blocks[id]; if (!b.pos) return;
+  delete S.board[key(b.pos)]; b.pos=null; S.trayBlocks.push(id);
+}
+// score: tile values on the board + 3 per syllable past 2 in each word + 5 per chain link − 3 per composted tile
+function computeScore(A){
+  A=A||analyze(); let tiles=0, long=0, links=0;
+  for (const k in S.board) for (const t of S.blocks[S.board[k]].tiles) tiles+=VAL[S.tiles[t]]||0;
+  for (const r of A.runs){
+    if (!r.ok) continue;
+    const base = r.plen ? r.base : r.w;
+    for (const w of chainWords(base, r.segs)) long+=Math.max(0,[...w].length-2)*3;
+    links+=(r.segs.length-1)*5;
+  }
+  const compost=S.dumps*3;
+  return {tiles,long,links,compost,total:tiles+long+links-compost};
+}
+function analyze(){
+  const cells = Object.keys(S.board);
+  const runs = []; const state = {}; // id -> {ok:bool, bad:bool}
+  const at = (x,y)=>S.board[x+','+y];
+  for (const k of cells){
+    const [x,y]=k.split(',').map(Number);
+    for (const [dx,dy] of [[1,0],[0,1]]){
+      if (at(x-dx,y-dy)) continue;             // not run start
+      if (!at(x+dx,y+dy)) continue;            // length 1
+      const ids=[]; let cx=x, cy=y;
+      while (at(cx,cy)){ ids.push(at(cx,cy)); cx+=dx; cy+=dy; }
+      const w = ids.map(i=>S.blocks[i].ch).join('');
+      const li = lineInfo(w), ok = !!li, segs = li&&li.segs, plen = li?li.plen:0;
+      runs.push({w, ids, ok, segs, plen, p: li&&li.p, base: li&&li.base, chain: !!segs && segs.length>1, dir: dx?'→':'↓', x, y});
+      ids.forEach((i,k)=>{ state[i]=state[i]||{}; state[i][ok?'ok':'bad']=true; if (ok && k>=ids.length-plen) state[i].ptl=true; });
+    }
+  }
+  // connectivity
+  let connected = cells.length>=2;
+  if (cells.length){
+    const seen=new Set([cells[0]]), st=[cells[0]];
+    while(st.length){ const [x,y]=st.pop().split(',').map(Number);
+      for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const k2=(x+dx)+','+(y+dy); if(S.board[k2] && !seen.has(k2)){seen.add(k2);st.push(k2);} } }
+    if (seen.size!==cells.length) connected=false;
+  }
+  const allOk = runs.length>0 && runs.every(r=>r.ok) && cells.every(k=>state[S.board[k]]);
+  return {runs, state, connected, valid: allOk && connected};
+}
+function afterChange(){
+  const A = analyze();
+  const handEmpty = !S.loose.length && !S.trayBlocks.length && !S.seq.length;
+  if (!S.done && handEmpty && A.valid){
+    if (S.pool.length){
+      const n = draw(PEEL); S.peels++;
+      toast(`Peel! +${n} piece${n>1?'s':''}`);
+    } else { win(A); }
+  }
+  save(); renderAll(A);
+}
+function shareGrid(){
+  const ks=Object.keys(S.board).map(k=>k.split(',').map(Number)); if (!ks.length) return '';
+  const xs=ks.map(k=>k[0]), ys=ks.map(k=>k[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  if (x1-x0>11 || y1-y0>11) return '';
+  const rows=[]; for (let y=y0;y<=y1;y++){ let r=''; for (let x=x0;x<=x1;x++) r+=S.board[x+','+y]?'🟧':'▫️'; rows.push(r); }
+  return rows.join('\n');
+}
+function loadStats(){ try{ return JSON.parse(localStorage.getItem('hbg-stats')||'{}'); }catch(e){ return {}; } }
+function saveStats(st){ try{ localStorage.setItem('hbg-stats',JSON.stringify(st)); }catch(e){} }
+function fillResult(A, viewing){
+  const sc=computeScore(A); S.final=sc.total;
+  $('#winScore').textContent=`★ ${sc.total}`;
+  $('#winBreak').textContent=scoreText(sc).replace(/^★ \d+ = /,'');
+  const name = S.tut!=null ? 'Tutorial' : S.daily ? 'Daily '+S.label : 'Random game';
+  const share=`글감 ${S.daily?'Daily '+S.label:S.tut!=null?'Tutorial':'Random'}\n★ ${sc.total} · ⏱ ${fmt(S.elapsed)} · ${S.dumps} composted\n${shareGrid()}${S.tut==null?'\n'+shareLink():''}`.trim();
+  $('#shareText').textContent=share;
+  return {sc,name};
+}
+function win(A){
+  S.done=true; S.elapsed=Date.now()-S.start;
+  const {sc,name}=fillResult(A);
+  if (S.tut==null && !S.fromLink){
+    const st=loadStats(); st.played=(st.played||0)+1; st.best=Math.max(st.best||0, sc.total);
+    if (S.daily){ st.daily=st.daily||{}; const prev=st.daily[S.label]; if (!prev || sc.total>prev.score) st.daily[S.label]={score:sc.total,time:S.elapsed}; }
+    saveStats(st);
+  }
+  fillWinLists(A,name);
+  $('#winRandom').textContent = S.tut!=null ? 'Play today\'s daily' : 'Play again';
+  setTimeout(()=>open('#sheetWin'),400);
+}
+function fillWinLists(A,name){
+  $('#winText').textContent = `${name} · ${fmt(S.elapsed)} · ${A.runs.length} words · ${S.hints} hint${S.hints===1?'':'s'} · ${S.dumps} composted`;
+  $('#winWords').innerHTML = A.runs.map(r=>`<li><span class="k">${r.w}</span><span class="e">${r.chain?chainWords(r.plen?r.base:r.w,r.segs).join(' → '):esc(GL.get(r.plen?r.base:r.w)||'')}</span></li>`).join('');
+}
+function showSharedResult(){
+  const A=analyze(); const {name}=fillResult(A,true); fillWinLists(A,name+' · shared board');
+  $('#winRandom').textContent='Play today\'s daily';
+  setTimeout(()=>open('#sheetWin'),300);
+}
+
+// ---------- view (pan/zoom) ----------
+const viewEl=$('#view'), world=$('#world');
+const view = {x:0,y:0,s:1};
+function applyView(){
+  world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;
+  const g=CELL*view.s;
+  viewEl.style.backgroundImage=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='10' fill='%23f1e7d1' fill-opacity='.45' stroke='%23e2d3b5' stroke-width='1' stroke-opacity='.8'/%3E%3C/svg%3E")`;
+  viewEl.style.backgroundSize=`${g}px ${g}px`;
+  viewEl.style.backgroundPosition=`${view.x}px ${view.y}px`;
+}
+function centerView(){
+  const ids=Object.keys(S.board); const r=viewEl.getBoundingClientRect();
+  if (!ids.length){ view.x=r.width/2-CELL*view.s/2; view.y=r.height/2-CELL*view.s/2; return applyView(); }
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const k of ids){const [x,y]=k.split(',').map(Number);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+  const w=(x1-x0+1)*CELL, h=(y1-y0+1)*CELL;
+  view.s=Math.min(1.4,Math.max(.35,Math.min((r.width-60)/w,(r.height-60)/h)));
+  view.x=r.width/2-(x0*CELL+w/2)*view.s; view.y=r.height/2-(y0*CELL+h/2)*view.s; applyView();
+}
+function zoomAt(f,cx,cy){
+  const ns=Math.min(2.5,Math.max(.3,view.s*f)); const k=ns/view.s;
+  view.x=cx-(cx-view.x)*k; view.y=cy-(cy-view.y)*k; view.s=ns; applyView();
+}
+function cellAt(clientX,clientY){
+  const r=viewEl.getBoundingClientRect();
+  return {x:Math.floor((clientX-r.left-view.x)/view.s/CELL), y:Math.floor((clientY-r.top-view.y)/view.s/CELL)};
+}
+viewEl.addEventListener('wheel',e=>{e.preventDefault();const r=viewEl.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+$('#zin').onclick=()=>{const r=viewEl.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2);};
+$('#zout').onclick=()=>{const r=viewEl.getBoundingClientRect();zoomAt(0.8,r.width/2,r.height/2);};
+$('#zfit').onclick=centerView;
+
+// pointer handling for background pan / pinch / tap
+const ptrs=new Map(); let pan=null, pinch=null;
+viewEl.addEventListener('pointerdown',e=>{
+  if (e.target.closest('.block,.zoom,button')) return;
+  viewEl.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if (ptrs.size===1){ pan={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false}; }
+  else if (ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,vx:view.x,vy:view.y}; pan=null; }
+});
+viewEl.addEventListener('pointermove',e=>{
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if (pinch && ptrs.size===2){
+    const [a,b]=[...ptrs.values()]; const r=viewEl.getBoundingClientRect();
+    const d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    const ns=Math.min(2.5,Math.max(.3,pinch.s*d/pinch.d)), k=ns/pinch.s;
+    view.s=ns; view.x=(mx-r.left)-((pinch.mx-r.left)-pinch.vx)*k; view.y=(my-r.top)-((pinch.my-r.top)-pinch.vy)*k; applyView();
+  } else if (pan){
+    const dx=e.clientX-pan.sx, dy=e.clientY-pan.sy;
+    if (Math.abs(dx)+Math.abs(dy)>6){ pan.moved=true; viewEl.classList.add('panning'); }
+    if (pan.moved){ view.x=pan.vx+dx; view.y=pan.vy+dy; applyView(); }
+  }
+});
+function endPtr(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId); viewEl.classList.remove('panning');
+  if (pan && !pan.moved && ptrs.size===0) tapCell(cellAt(e.clientX,e.clientY));
+  if (ptrs.size<2) pinch=null;
+  if (ptrs.size===0) pan=null;
+}
+viewEl.addEventListener('pointerup',endPtr); viewEl.addEventListener('pointercancel',endPtr);
+
+let sel=null;
+// board blocks in the word must form one connected run, in reading order
+function tokIdxs(){ return S.seq.map((x,i)=>isTok(x)?i:-1).filter(i=>i>=0); }
+function removeTok(id){
+  const t=tokIdxs(), k=t.findIndex(i=>S.seq[i]==='B:'+id);
+  if (k<0) return true;
+  if (k!==0 && k!==t.length-1){ status('Let go of the blocks at either end first', true); return false; }
+  S.seq.splice(t[k],1); if (t.length===1) S.tokDir=null;
+  return true;
+}
+function tapBoardBlock(id){
+  const b=S.blocks[id], tok='B:'+id, t=tokIdxs();
+  if (S.seq.includes(tok)){ if (removeTok(id)){ renderBoard(); renderTray(); status(`Let go of ${b.ch}`); } return; }
+  mghost=null; sel=null;
+  if (!t.length){
+    const empty=!S.seq.length;
+    S.tokDir=autoDir(id); S.seq.push(tok); renderBoard(); renderTray();
+    status(empty ? `Spelling from ${b.ch} · tap a neighbour to extend, or it again to let go` : `Added ${b.ch} from the board`);
+    return;
+  }
+  const chain=t.map(i=>S.blocks[tokId(S.seq[i])].pos), first=chain[0], last=chain[chain.length-1], p=b.pos;
+  const line = chain.length>1 ? (chain[1].x!==chain[0].x?'→':'↓') : null;
+  const ok = d => !line || line===d;
+  let ext=null;
+  if (p.x===last.x+1 && p.y===last.y && ok('→')) ext=['after','→'];
+  else if (p.y===last.y+1 && p.x===last.x && ok('↓')) ext=['after','↓'];
+  else if (p.x===first.x-1 && p.y===first.y && ok('→')) ext=['before','→'];
+  else if (p.y===first.y-1 && p.x===first.x && ok('↓')) ext=['before','↓'];
+  if (ext){
+    if (ext[0]==='after') S.seq.splice(t[t.length-1]+1,0,tok); else S.seq.splice(t[0],0,tok);
+    S.tokDir=ext[1]; renderBoard(); renderTray(); status(`Extended with ${b.ch}`); return;
+  }
+  // not connected: switch the selection to this block
+  const at=t[0]; S.seq=S.seq.filter(x=>!isTok(x)); S.seq.splice(at,0,tok); S.tokDir=autoDir(id);
+  renderBoard(); renderTray(); status(`${b.ch} isn't connected, so it replaces your board blocks`);
+}
+function tapCell(cell){
+  if (S.done) return;
+  const P=parse(), G=currentGhost(P);
+  if (G && cell.x===G.cell.x && cell.y===G.cell.y){ turnGhost(); return; }
+  if (S.board[key(cell)]) return;
+  if (P.toks){ status('This word is pinned to board blocks. Turn or Place it, or ✕ to start over', true); return; }
+  if (S.seq.length){ if (!P.ok){ status(P.err, true); return; } mghost={cell,dir:S.dir||'→'}; renderTray(); return; }
+  if (sel){ snap(); placeBlock(sel,cell); sel=null; afterChange(); return; }
+}
+
+// ---------- block drag / tap / double-tap ----------
+let drag=null, lastTap={id:null,t:0};
+function blockDown(e){
+  const el=e.currentTarget, id=el.dataset.id;
+  e.stopPropagation(); e.preventDefault();
+  el.setPointerCapture(e.pointerId);
+  drag={id,el,sx:e.clientX,sy:e.clientY,moving:false,ghost:null,pid:e.pointerId};
+}
+function blockMove(e){
+  if (!drag || e.pointerId!==drag.pid) return;
+  const dx=e.clientX-drag.sx, dy=e.clientY-drag.sy;
+  if (!drag.moving && Math.hypot(dx,dy)>7){
+    drag.moving=true;
+    const g=document.createElement('div'); g.className='block ghost'; g.textContent=S.blocks[drag.id].ch;
+    const sz=60*Math.max(.8,Math.min(1.4,view.s)); g.style.width=g.style.height=sz+'px'; g.style.fontSize=sz*.6+'px';
+    document.body.appendChild(g); drag.ghost=g; drag.el.style.opacity=.3;
+  }
+  if (drag.moving){
+    drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px';
+    const over=hitZone(e.clientX,e.clientY);
+    $('#tray').classList.toggle('dragover',over==='tray');
+    const dp=$('#drop');
+    if (over==='view'){ const c=cellAt(e.clientX,e.clientY-20); dp.style.display='block'; dp.style.left=c.x*CELL+2+'px'; dp.style.top=c.y*CELL+2+'px'; }
+    else dp.style.display='none';
+  }
+}
+function blockUp(e){
+  if (!drag || e.pointerId!==drag.pid) return;
+  const d=drag; drag=null;
+  $('#drop').style.display='none'; $('#tray').classList.remove('dragover');
+  if (d.moving){
+    d.ghost.remove(); d.el.style.opacity='';
+    const over=hitZone(e.clientX,e.clientY);
+    snap();
+    if (over==='view'){ if(!placeBlock(d.id,cellAt(e.clientX,e.clientY-20))){ undoStack.pop(); toast('That square is taken'); } }
+    else if (over==='tray'){ undoStack.pop(); breakBlock(d.id); return; }
+    sel=null; afterChange(); return;
+  }
+  // tap
+  const now=Date.now();
+  if (lastTap.id===d.id && now-lastTap.t<350){ lastTap={id:null,t:0}; breakBlock(d.id); return; }
+  lastTap={id:d.id,t:now};
+  const b=S.blocks[d.id];
+  if (b.pos){
+    if (S.done) return;
+    tapBoardBlock(d.id);
+    return;
+  }
+  sel = sel===d.id ? null : d.id;
+  renderBoard(); renderTray();
+  if (sel) status('Tap a square to place it · double-tap to break');
+}
+function hitZone(x,y){
+  const t=$('#tray').getBoundingClientRect(); if (y>=t.top) return 'tray';
+  const v=viewEl.getBoundingClientRect(); if (x>=v.left&&x<=v.right&&y>=v.top&&y<=v.bottom) return 'view';
+  return null;
+}
+function blockEl(id, cls=''){
+  const b=S.blocks[id]; const el=document.createElement('div');
+  el.className='block '+cls+(sel===id?' sel':''); el.dataset.id=id; el.textContent=b.ch;
+  el.addEventListener('pointerdown',blockDown); el.addEventListener('pointermove',blockMove);
+  el.addEventListener('pointerup',blockUp); el.addEventListener('pointercancel',blockUp);
+  return el;
+}
+
+// ---------- rendering ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderAll(A){ A=A||analyze(); renderBoard(A); renderTray(); renderStatus(A); $('#pool').textContent=S.pool.length; $('#score').textContent=computeScore(A).total; $('#mode').textContent=modeName()+' · '+fmt(S.done?S.elapsed:Date.now()-S.start); if(window.tutTick) tutTick(); }
+function renderBoard(A){
+  A=A||analyze();
+  world.querySelectorAll('.block,.track').forEach(n=>n.remove());
+  for (const k in S.board){
+    const id=S.board[k], b=S.blocks[id], st=A.state[id];
+    const cls = (st ? (st.bad?'bad':'ok') : 'lone')+(st&&st.ptl&&!st.bad?' ptl':'')+(S.seq.includes('B:'+id)?' anchor':'');
+    const el=blockEl(id,cls); el.style.left=b.pos.x*CELL+2+'px'; el.style.top=b.pos.y*CELL+2+'px';
+    world.appendChild(el);
+  }
+  for (const r of A.runs){
+    if (!r.chain) continue;
+    r.segs.forEach((g,k)=>{
+      const t=document.createElement('div'); t.className='track lane'+(k%2);
+      const lane = k%2 ? 58 : 53;           // px from tile edge: lane 0 sits just above lane 1
+      if (r.dir==='→'){
+        t.style.left=(r.x+g.s)*CELL+10+'px'; t.style.width=(g.e-g.s)*CELL+44+'px';
+        t.style.top=r.y*CELL+lane+'px'; t.style.height='3px';
+      } else {
+        t.style.top=(r.y+g.s)*CELL+10+'px'; t.style.height=(g.e-g.s)*CELL+44+'px';
+        t.style.left=r.x*CELL+lane+'px'; t.style.width='3px';
+      }
+      world.appendChild(t);
+    });
+  }
+}
+function renderTray(){
+  const loose=$('#loose'), wp=$('#wordprev'), info=$('#cinfo');
+  const P=parse(), G=currentGhost(P); if (!S.seq.length) mghost=null;
+  const pchain = P.ok && P.syls.length>2 && !isWord(P.word) ? chainSplit(P.word) : null;
+  const pli = P.ok && P.syls.length>2 && !isWord(P.word) && !pchain ? lineInfo(P.word) : null;
+  const real = P.ok && P.syls.length>1 && (isWord(P.word) || !!pchain || !!pli);
+  $('#btnBack').disabled=!S.seq.length;
+  wp.className='wordprev'+(S.seq.length?' has':'')+(real?' word':'');
+  wp.innerHTML='';
+  if (!S.seq.length){ wp.innerHTML='<span class="ph">Spell a word, or tap a board block</span>'; }
+  else {
+    P.syls.forEach((sy,i)=>{
+      const m=document.createElement('div'); m.className='ms'+(sy.board?' anchor':'')+(i===P.syls.length-1&&!P.pending&&!sy.board?' last':''); m.textContent=sy.ch;
+      if (sy.board){ m.title='From the board · tap to remove (ends only)'; m.onclick=()=>{ if(removeTok(sy.board)){ renderBoard(); renderTray(); } }; }
+      wp.appendChild(m);
+    });
+    if (P.pending){ const m=document.createElement('div'); m.className='ms pend'; m.textContent=P.pending.map(jamoAt).join(''); wp.appendChild(m); }
+    else if (P.err){ const m=document.createElement('div'); m.className='ms pend'; m.textContent='?'; wp.appendChild(m); }
+    wp.scrollLeft=wp.scrollWidth;
+  }
+  $('#tray').classList.toggle('dumping',dumpMode); $('#btnDump').textContent=dumpMode?'Cancel':'Dump'; $('#btnDump').classList.toggle('primary',dumpMode);
+  if (dumpMode) info.innerHTML= S.pool.length ? '<b>Dump:</b> tap a tile to compost it and draw 3 · Cancel to stop' : '<b>Dump:</b> tap a tile to compost it (basket is empty) · Cancel to stop';
+  else if (!S.seq.length) info.innerHTML='Syllables form as you tap · start with a vowel for a free silent ㅇ · tap a board block to use it';
+  else if (P.err) info.innerHTML=`<span class="warn">${esc(P.err)}</span>`;
+  else if (!P.ok){
+    const pc=P.syls.length>2&&!isWord(P.word)?chainSplit(P.word):null;
+    if (pc){ const ws=chainWords(P.word,pc); info.innerHTML=`<b>${ws.join(' → ')}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${pc.length}`; }
+    else info.innerHTML=`<b>${P.word}</b> · ${defOf(P.word)}`;
+  }
+  else {
+    const where = G ? (G.err?`<span class="warn">${G.err}</span>`:'Turn or Place it') : 'tap a square to preview';
+    const bt=Object.fromEntries(P.syls.map((x,i)=>[i,x]).filter(([,x])=>x.board).map(([i])=>[i,1]));
+    if (pli){ info.innerHTML=`<b>${pli.base} + ${pli.p}</b> · ${defOf(pli.base)} + <span class="gl">${P_GLOSS[pli.p]}</span> · ${where}`; }
+    else if (pchain){ const ws=chainWords(P.word,pchain); info.innerHTML=`<b>${ws.join(' → ')}</b> · ${ws[0]}: ${defOf(ws[0])} · chain of ${pchain.length} · ${where}`; }
+    else if (P.syls.length===1) info.innerHTML=`<b>${P.word}</b> · ${GL.get(P.word)?defOf(P.word)+' · ':''}${where}`;
+    else if (real) info.innerHTML=`<b>${P.word}</b> · ${defOf(P.word)} · ${scoreOf(P.word,bt)} pts · ${where}`;
+    else info.innerHTML=`<b>${P.word}</b> · not in the dictionary · ${where}`;
+  }
+  loose.innerHTML='';
+  const order=[...S.loose].sort((a,b)=>{const ja=S.tiles[a],jb=S.tiles[b];const oa=isVow(ja)?1:0,ob=isVow(jb)?1:0;return oa-ob||ja.localeCompare(jb,'ko');});
+  for (const id of order){ const t=tileEl(id); if (S.seq.includes(id)) t.classList.add('used'); loose.appendChild(t); }
+  if (!S.loose.length){ const e=document.createElement('span'); e.className='empty'; e.textContent='No loose tiles'; loose.appendChild(e); }
+  S.fresh=null;
+  renderGhost();
+  if (window.tutTick) tutTick();
+}
+function tileEl(id,extra=''){
+  const j=S.tiles[id]; const t=document.createElement('div');
+  t.dataset.id=id; t.className='tile '+(isVow(j)?'v':'c')+' '+extra+(S.fresh&&S.fresh.has(id)?' new':''); t.innerHTML=`${j}<span class="pv">${VAL[j]||''}</span>`;
+  t.onclick=()=>{ if(t._dragged){ t._dragged=false; return; } tapTile(id); };
+  t.addEventListener('pointerdown',e=>tileDown(e,id,t));
+  return t;
+}
+// drag a hand tile onto a board block to merge it in
+let tdrag=null;
+function tileDown(e,id,t){
+  if (S.done || dumpMode) return;
+  tdrag={id,t,sx:e.clientX,sy:e.clientY,moving:false,ghost:null,target:null};
+  const move=ev=>{
+    if (!tdrag) return;
+    const dx=ev.clientX-tdrag.sx, dy=ev.clientY-tdrag.sy;
+    if (!tdrag.moving && Math.hypot(dx,dy)>8){
+      tdrag.moving=true; const g=document.createElement('div'); g.className='tile ghostT '+(isVow(S.tiles[id])?'v':'c'); g.textContent=S.tiles[id];
+      document.body.appendChild(g); tdrag.ghost=g; t.style.opacity=.3;
+    }
+    if (!tdrag.moving) return;
+    ev.preventDefault();
+    tdrag.ghost.style.left=ev.clientX+'px'; tdrag.ghost.style.top=ev.clientY+'px';
+    const el=document.elementFromPoint(ev.clientX,ev.clientY), b=el&&el.closest&&el.closest('#world .block');
+    if (tdrag.target && tdrag.target!==b) tdrag.target.classList.remove('mergeT');
+    tdrag.target=b||null; if (b) b.classList.add('mergeT');
+  };
+  const up=ev=>{
+    window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up);
+    const d=tdrag; tdrag=null; if (!d) return;
+    if (d.moving){
+      d.t._dragged=true; d.ghost.remove(); d.t.style.opacity='';
+      if (d.target){ d.target.classList.remove('mergeT'); mergeInto(id, d.target.dataset.id); }
+      else renderTray();
+    }
+  };
+  window.addEventListener('pointermove',move,{passive:false}); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
+}
+// syllable you get by adding jamo j into ch (as a final first, then into the vowel, then the start)
+function mergeResult(ch, j){
+  const [c,v,f]=decompose(ch);
+  const base=[...(c==='ㅇ'?[]:atomsOf(c)), ...atomsOf(v), ...(f?atomsOf(f):[])];
+  for (let p=base.length; p>=0; p--){ const t=[...base]; t.splice(p,0,j); const r=compose(t); if (r.ch && r.ch!==ch) return r.ch; }
+  return null;
+}
+function mergeInto(tileId, blockId){
+  const b=S.blocks[blockId], j=S.tiles[tileId]; if (!b || !b.pos) return;
+  const nc=mergeResult(b.ch,j);
+  if (!nc){ toast(`${j} doesn't fit into ${b.ch}`); renderTray(); return; }
+  snap();
+  const old=b.ch; b.ch=nc; b.tiles.push(tileId);
+  S.loose=S.loose.filter(x=>x!==tileId); S.seq=S.seq.filter(x=>x!==tileId);
+  toast(`${old} + ${j} → ${nc}`); afterChange();
+}
+// merges that keep every word on a valid board valid
+function findMerges(max=6){
+  const out=[], tried=new Set();
+  if (!analyze().valid) return out;
+  for (const tid of S.loose){
+    const j=S.tiles[tid]; if (tried.has(j)) continue; tried.add(j);
+    for (const k in S.board){
+      const id=S.board[k], b=S.blocks[id], nc=mergeResult(b.ch,j); if (!nc) continue;
+      const old=b.ch; b.ch=nc; const ok=analyze().valid; b.ch=old;
+      if (ok){ out.push({tid,j,id,from:old,to:nc}); break; }
+    }
+    if (out.length>=max) break;
+  }
+  return out;
+}
+let statusTimer=null;
+function status(msg, warn){ const el=$('#status'); el.textContent=msg; el.style.color=warn?'var(--bad)':''; clearTimeout(statusTimer); statusTimer=setTimeout(()=>renderStatus(),2600); }
+function renderStatus(A){
+  A=A||analyze(); const el=$('#status'); el.style.color='';
+  if (S.done){ el.textContent='글감! Every piece is harvested'; return; }
+  const n=Object.keys(S.board).length, bad=A.runs.filter(r=>!r.ok).length;
+  const hand=S.loose.length+S.trayBlocks.length;
+  if (!n) el.textContent='Spell a word, then tap a square to place it';
+  else if (bad) el.textContent=`${bad} unripe word${bad>1?'s':''}: check 📖`;
+  else if (!A.connected) el.textContent='Connect all blocks into one grid';
+  else if (!A.valid) el.textContent='Every block must be part of a word';
+  else if (hand){
+    if (S.loose.length && S.loose.length<=3 && !S.trayBlocks.length && !S.seq.length){
+      const m=findMerges(1)[0];
+      if (m){ el.textContent=`Tip: drag ${m.j} onto ${m.from} → ${m.to}`; return; }
+    }
+    el.textContent=`Board looks good · ${hand} piece${hand>1?'s':''} left in hand`;
+  }
+  else el.textContent='All good!';
+}
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1700); }
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const modeName=()=>S.tut!=null?'Tutorial':S.daily?'Daily '+S.label.slice(5):'Random';
+setInterval(()=>{ if(S) $('#mode').textContent=modeName()+' · '+fmt(S.done?S.elapsed:Date.now()-S.start); },500);
+
+// ---------- buttons ----------
+$('#btnUndo').onclick=()=>{
+  if (S.done) return;
+  if (!undoStack.length){ toast('Nothing to undo'); return; }
+  const keep={start:S.start, hints:S.hints, tut:S.tut};
+  S=JSON.parse(undoStack.pop()); Object.assign(S,keep);
+  mghost=null; sel=null; dumpMode=false; save(); renderAll(); toast('Undone');
+};
+$('#btnBack').onclick=()=>{ if(S.seq.length){ S.seq.pop(); renderBoard(); renderTray(); } };
+$('#gRot').onclick=turnGhost;
+$('#gOk').onclick=()=>{ const G=currentGhost(); if(!G || G.err) return; const st=S.tut!=null&&TUT[S.tut]; if (st&&st.guard){ const m=st.guard(G); if (m){ toast(m); return; } } placeWord(G.cell, G.dir, G.k); };
+$('#gX').onclick=clearPreview;
+// Dump: tap Dump, then tap the tile to swap for 3 (or Dump with exactly one tile selected)
+let dumpMode=false;
+function doDump(id){
+  S.seq=S.seq.filter(x=>x!==id); S.loose=S.loose.filter(x=>x!==id);
+  undoStack=[];                                               // no undo past a compost (it would reveal new tiles)
+  const j=S.tiles[id], n=draw(3); S.dumps++; dumpMode=false;   // composted: the tile leaves the game
+  toast(n ? `Composted ${j} · +${n} new tile${n>1?'s':''}` : `Composted ${j}`); afterChange();
+}
+$('#btnDump').onclick=()=>{
+  if (S.done) return;
+  if (dumpMode){ dumpMode=false; renderTray(); return; }
+  if (S.seq.length===1 && !isTok(S.seq[0]) && S.seq[0]!=='F'){ doDump(S.seq[0]); return; }
+  if (!S.loose.length){ toast('No loose tiles to dump'); return; }
+  dumpMode=true; renderTray();
+};
+function open(s){ document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open')); $(s).classList.add('open'); $('#toast').classList.remove('show'); }
+document.querySelectorAll('.sheet').forEach(sh=>{ sh.addEventListener('click',e=>{ if(e.target===sh||e.target.closest('[data-close]')) sh.classList.remove('open'); }); });
+$('#btnMenu').onclick=()=>open('#sheetMenu');
+$('#newDaily').onclick=()=>{ $('#sheetMenu').classList.remove('open'); newGame('daily'); };
+$('#newRandom').onclick=()=>{ $('#sheetMenu').classList.remove('open'); newGame('random'); };
+$('#btnShare').onclick=async()=>{
+  const txt=$('#shareText').textContent;
+  try{ await navigator.clipboard.writeText(txt); toast('Result copied'); }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($('#shareText')); const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('Select and copy the text above'); }
+};
+$('#winRandom').onclick=()=>{ $('#sheetWin').classList.remove('open'); if (S.tut!=null || S.fromLink){ S.tut=null; newGame('daily'); } else newGame('random'); };
+
+// ---------- words panel ----------
+$('#btnWords').onclick=()=>{ renderWords(); open('#sheetWords'); };
+const scoreText=sc=>`★ ${sc.total} = tiles ${sc.tiles}${sc.long?` + long words ${sc.long}`:''}${sc.links?` + chain links ${sc.links}`:''}${sc.compost?` − compost ${sc.compost}`:''}`;
+function renderWords(){
+  const A=analyze(); const ul=$('#wordList'); $('#scoreLine').textContent=scoreText(computeScore(A));
+  if (!A.runs.length){ ul.innerHTML='<li><span class="e">No words yet. Put two blocks side by side.</span></li>'; return; }
+  ul.innerHTML='';
+  for (const r of A.runs){
+    const li=document.createElement('li'); if(!r.ok) li.className='bad';
+    const g=GL.get(r.w);
+    if (r.plen){
+      const ws=chainWords(r.base,r.segs);
+      li.innerHTML=`<span class="k">${r.w}</span><span class="e">${ws.map(x=>`<b class="cw">${x}</b> ${defOf(x)}`).join('<br>')}<br><b class="cw">+ ${r.p}</b> ${P_GLOSS[r.p]}<span class="sub">${ws.length>1?'chain of '+ws.length+' + particle':'word + particle'}</span></span><span class="tag">${r.dir}</span>`;
+    } else if (r.chain){
+      const ws=chainWords(r.w,r.segs);
+      li.innerHTML=`<span class="k">${r.w}</span><span class="e">${ws.map(x=>`<b class="cw">${x}</b> ${defOf(x)}`).join('<br>')}<span class="sub">chain of ${ws.length}</span></span><span class="tag">${r.dir}</span>`;
+    } else
+    li.innerHTML=`<span class="k">${r.w}</span><span class="e">${r.ok?(g?esc(g):'no definition'):'not in dictionary'}</span><span class="tag">${r.dir}</span>`;
+    li.onclick=()=>{ highlight(r.ids); };
+    ul.appendChild(li);
+  }
+}
+function highlight(ids){ $('#sheetWords').classList.remove('open'); renderBoard(); for(const id of ids){ const el=world.querySelector(`[data-id="${id}"]`); if(el) el.classList.add('hl'); } }
+
+// ---------- hints ----------
+$('#btnHint').onclick=()=>{ renderHints(); open('#sheetHint'); };
+function handAtoms(){
+  const list=[...S.loose.map(id=>S.tiles[id])];
+  for (const id of S.trayBlocks) for (const t of S.blocks[id].tiles) list.push(S.tiles[t]);
+  return countAtoms(list);
+}
+function partsOf(w){ return [...w].map(ch=>{ const a=syllableAtoms(ch); return `${ch} = ${a.length?a.join('+'):''}${decompose(ch)[0]==='ㅇ'?' (+ㅇ)':''}`; }).join('   '); }
+function prefixParts(){ // builder as parts: {b:ch,id} for board syllables, {t:[atoms]} for typed jamo
+  cleanSeq(); const parts=[];
+  for (let i=0;i<S.seq.length;i++){
+    const x=S.seq[i];
+    if (isTok(x)){ parts.push({b:S.blocks[tokId(x)].ch, id:tokId(x)}); continue; }
+    if (x==='F') continue;
+    const j=S.tiles[x], nx=S.seq[i+1];
+    if (j==='ㅇ' && nx!=null && nx!=='F' && !isTok(nx) && isVow(S.tiles[nx])) continue;
+    const l=parts[parts.length-1]; if (l&&l.t) l.t.push(j); else parts.push({t:[j]});
+  }
+  return parts;
+}
+function matchAt(w, parts, s0){
+  const syl=[...w]; let si=s0; const toks={};
+  for (let p=0;p<parts.length;p++){
+    const part=parts[p], last=p===parts.length-1;
+    if (part.b!=null){ if (syl[si]!==part.b) return null; toks[si]=part.id; si++; continue; }
+    const t=part.t; let ai=0;
+    while (ai<t.length){
+      if (si>=syl.length) return null;
+      const a=syllableAtoms(syl[si]), take=Math.min(a.length,t.length-ai);
+      for (let q=0;q<take;q++) if (a[q]!==t[ai+q]) return null;
+      ai+=take;
+      if (take<a.length){ if (!last) return null; return {start:s0,si,partial:true,toks}; }
+      si++;
+    }
+  }
+  return {start:s0,si,partial:false,toks};
+}
+function boardSyllables(){ const m=new Map(); for (const k in S.board){ const id=S.board[k], ch=S.blocks[id].ch; if(!m.has(ch)) m.set(ch,[]); m.get(ch).push(id); } return m; }
+// words that contain what's in the builder (board syllables and/or typed jamo) anywhere, buildable from hand
+function containing(have){
+  const parts=prefixParts(); if (!parts.length) return null;
+  const bs=boardSyllables(), out=[];
+  HINTW.forEach((h,rank)=>{
+    if (h.w.length<2) return;
+    const syl=[...h.w];
+    for (let s0=0; s0<syl.length; s0++){
+      const m=matchAt(h.w,parts,s0); if (!m) continue;
+      const usedIds=Object.values(m.toks);
+      const needIdx=syl.map((_,i)=>i).filter(i=>!(i in m.toks));
+      if (!needIdx.length) continue;
+      const need=countAtoms(needIdx.flatMap(i=>syllableAtoms(syl[i])));
+      if (fits(need,have)){ out.push({...h, rank, plan:{toks:m.toks}, score:scoreOf(h.w,m.toks), tag:'spell it', spell:true}); return; }
+      if (needIdx.length>=2 && !usedIds.length){
+        const lo=m.start, hi=m.partial?m.si:m.si-1; // span covered by the builder
+        for (let i=0;i<syl.length;i++){
+          if (i>=lo && i<=hi) continue;
+          const ids=bs.get(syl[i]); if (!ids) continue;
+          const id=ids.find(x=>!usedIds.includes(x)); if (!id) continue;
+          const n2={...need}; for (const a of syllableAtoms(syl[i])) n2[a]=(n2[a]||0)-1;
+          if (fits(n2,have)){ const toks={...m.toks,[i]:id}; out.push({...h, rank, plan:{toks}, score:scoreOf(h.w,toks), tag:`+ ${syl[i]} on board`, spell:true}); return; }
+        }
+      }
+    }
+  });
+  out.sort((a,b)=>b.score-a.score||a.rank-b.rank);
+  const P=parse();
+  return {label: P.word+(P.pending?P.pending.map(jamoAt).join(''):''), list: out.slice(0,20)};
+}
+function spellHint(h){
+  const toks=(h.plan&&h.plan.toks)||{}, syl=[...h.w], order=[];
+  syl.forEach((ch,i)=>{
+    if (i in toks){ order.push('B:'+toks[i]); return; }
+    const [c,v,f]=decompose(ch); if(c!=='ㅇ') order.push(...atomsOf(c)); order.push(...atomsOf(v)); if(f) order.push(...atomsOf(f));
+  });
+  const need=countAtoms(order.filter(x=>x!=='F'&&!isTok(x)));
+  if (!fits(need, countAtoms(S.loose.map(i=>S.tiles[i])))){ for (const id of S.trayBlocks){ S.loose.push(...S.blocks[id].tiles); delete S.blocks[id]; } S.trayBlocks=[]; }
+  const used=new Set(), seq=[];
+  for (const j of order){ if (j==='F'||isTok(j)){ seq.push(j); continue; } const id=S.loose.find(i=>S.tiles[i]===j&&!used.has(i)); if(id==null) return false; used.add(id); seq.push(id); }
+  const hadTok=boardToks().length;
+  S.seq=seq; mghost=null;
+  const first=seq.find(isTok); if (first && !hadTok) S.tokDir=autoDir(tokId(first));
+  return true;
+}
+// every word that fits on the board right now (its best spot), checked against every line it touches
+function placements(){
+  const have=handAtoms(), bm=new Map();
+  for (const k in S.board) bm.set(k, S.blocks[S.board[k]].ch);
+  const at=(x,y)=>bm.get(x+','+y);
+  const lineOk=cells=>{
+    const seen=new Set();
+    for (const [x,y] of cells) for (const [dx,dy] of [[1,0],[0,1]]){
+      let sx=x,sy=y; while(at(sx-dx,sy-dy)){ sx-=dx; sy-=dy; }
+      const kk=sx+','+sy+','+dx; if (seen.has(kk)) continue; seen.add(kk);
+      let w='',cx=sx,cy=sy; while(at(cx,cy)){ w+=at(cx,cy); cx+=dx; cy+=dy; }
+      if ([...w].length>=2 && !lineInfo(w)) return false;
+    }
+    return true;
+  };
+  const out=new Map();
+  if (!bm.size){
+    HINTW.forEach((h,rank)=>{ if (fits(h.need,have)) out.set(h.w,{...h,rank,toks:{},dir:'→',n:h.n,score:scoreOf(h.w)}); });
+  } else {
+    const bySyl=new Map();
+    for (const k in S.board){ const id=S.board[k], b=S.blocks[id]; if(!bySyl.has(b.ch)) bySyl.set(b.ch,[]); bySyl.get(b.ch).push({id,...b.pos}); }
+    HINTW.forEach((h,rank)=>{
+      const syl=[...h.w];
+      for (let i=0;i<syl.length;i++){
+        const es=bySyl.get(syl[i]); if (!es) continue;
+        const nd={...h.need}; for (const a of syllableAtoms(syl[i])) nd[a]--; if (!fits(nd,have)) continue;
+        for (const e of es) for (const [dx,dy,dir] of [[1,0,'→'],[0,1,'↓']]){
+          const x0=e.x-i*dx, y0=e.y-i*dy, need={}, toks={}, fresh=[]; let bad=false;
+          for (let j=0;j<syl.length && !bad;j++){
+            const x=x0+j*dx, y=y0+j*dy, ex=at(x,y);
+            if (ex){ if (ex!==syl[j]) bad=true; else toks[j]=S.board[x+','+y]; }
+            else { fresh.push([x,y,syl[j]]); for (const a of syllableAtoms(syl[j])) need[a]=(need[a]||0)+1; }
+          }
+          if (bad || !fresh.length || !fits(need,have)) continue;
+          for (const [x,y,c] of fresh) bm.set(x+','+y,c);
+          const ok=lineOk(fresh);
+          for (const [x,y] of fresh) bm.delete(x+','+y);
+          if (!ok) continue;
+          const n=Object.values(need).reduce((a,b)=>a+b,0), score=scoreOf(h.w,toks), prev=out.get(h.w);
+          if (!prev || score>prev.score) out.set(h.w,{...h,rank,toks,dir,n,score});
+        }
+      }
+    });
+  }
+  return [...out.values()].sort((a,b)=>b.score-a.score||a.rank-b.rank);
+}
+function bestMove(){ let best=null; for (const p of placements()) if (!best || p.n>best.n) best=p; return best; }
+// spell a placement into the builder with its board syllables in place, ready to Place
+function applyMove(m){
+  if (!spellHint({w:m.w, plan:{toks:m.toks}})) return false;
+  const nt=Object.keys(m.toks).length;
+  if (nt===1) S.tokDir=m.dir;
+  if (!nt) mghost={cell:{x:0,y:0},dir:'→'};
+  renderAll(); return true;
+}
+$('#hBest').onclick=()=>{
+  S.hints++; save();
+  const m=bestMove();
+  $('#sheetHint').classList.remove('open');
+  if (m && applyMove(m)){ toast(`Best move: ${m.w} uses ${m.n} tile${m.n>1?'s':''} · tap Place`); return; }
+  const mg=findMerges(1)[0];
+  if (mg){ toast(`Try a merge: drag ${mg.j} onto ${mg.from} → ${mg.to}`); return; }
+  toast('No word fits right now. Dump a tile you can\'t use.');
+};
+const hintWord=(w,toks)=>[...w].map((c,i)=> toks && i in toks ? `<span class="hb">${c}</span>` : c).join('');
+function renderHints(){
+  $('#hintCount').textContent = `· used ${S.hints}`;
+  const have=handAtoms(), ul=$('#hintList'), boardN=Object.keys(S.board).length;
+  const pl=placements().slice(0,25);
+  $('#hintNote').innerHTML = pl.length
+    ? (boardN ? 'Words that fit on the board right now. <span class="hb">Green</span> syllables are already on the board, so they\'re free. Tap one to preview it.' : 'Words you can make from your hand. Tap one to preview it.')
+    : 'No word fits right now. Check "Almost fits" below, drag a tile onto a board block to merge it, or Dump a tile.';
+  ul.innerHTML='';
+  const addLi=(h,toks,tag,onTap)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="k">${hintWord(h.w,toks)}</span><span class="e">${esc(h.g)}<span class="sub">${tag}</span></span><span class="pts">${h.score??''}<small>pts</small></span>`;
+    li.onclick=onTap; ul.appendChild(li);
+  };
+  const ms=findMerges(6);
+  const addMerges=()=>{
+    if (!ms.length) return;
+    const sec=document.createElement('li'); sec.className='sec'; sec.textContent='Merge into a board block'; ul.appendChild(sec);
+    for (const m of ms){
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="k">${m.to}</span><span class="e">${m.from} + ${m.j} → ${m.to}<span class="sub">drag the tile onto ${m.from}, or tap to merge</span></span><span class="pts">${VAL[m.j]||''}<small>pts</small></span>`;
+      li.onclick=()=>{ S.hints++; $('#sheetHint').classList.remove('open'); mergeInto(m.tid,m.id); };
+      ul.appendChild(li);
+    }
+  };
+  if (S.loose.length<=4) addMerges();
+  const st=containing(have);
+  if (st && st.list.length){
+    const sec=document.createElement('li'); sec.className='sec'; sec.innerHTML=`Words with <b>${esc(st.label)}</b> · by score`; ul.appendChild(sec);
+    for (const h of st.list) addLi(h, h.plan&&h.plan.toks, h.tag, ()=>{ if (spellHint(h)){ S.hints++; $('#sheetHint').classList.remove('open'); renderAll(); toast(boardToks().length?`${h.w}: Turn or Place it`:`${h.w}: tap a square to preview it`); } });
+  }
+  if (pl.length){
+    const sec=document.createElement('li'); sec.className='sec'; sec.textContent = boardN ? 'Fits on the board · by score' : 'From your hand · by score'; ul.appendChild(sec);
+    for (const m of pl){
+      const used=Object.keys(m.toks).map(i=>[...m.w][i]).join(' ');
+      addLi(m, m.toks, used ? `through ${used} ${m.dir==='→'?'→ across':'↓ down'}` : 'spell it', ()=>{ S.hints++; $('#sheetHint').classList.remove('open'); if (applyMove(m)) toast(`${m.w}: tap Place`); });
+    }
+  }
+  // words your tiles can make that have no clear spot yet: rearrange or swap to fit them
+  if (boardN){
+    const fitsNow=new Set(placements().map(m=>m.w)), bs=boardSyllables(), alm=[];
+    HINTW.forEach((h,rank)=>{
+      if (fitsNow.has(h.w) || h.w.length<2) return;
+      let best=null;
+      const syl=[...h.w];
+      for (let i=0;i<syl.length;i++){
+        const ids=bs.get(syl[i]); if (!ids) continue;
+        const nd={...h.need}; for (const a of syllableAtoms(syl[i])) nd[a]=(nd[a]||0)-1;
+        if (fits(nd,have)){ const toks={[i]:ids[0]}, sc=scoreOf(h.w,toks); if (!best || sc>best.score) best={...h,rank,toks,score:sc,tag:`through ${syl[i]} · blocked`}; }
+      }
+      if (!best && fits(h.need,have)) best={...h,rank,toks:{},score:scoreOf(h.w),tag:'your tiles only · needs a spot'};
+      if (best) alm.push(best);
+    });
+    alm.sort((a,b)=>b.score-a.score||a.rank-b.rank);
+    if (alm.length){
+      const sec=document.createElement('li'); sec.className='sec'; sec.textContent='Almost fits · rearrange to make room'; ul.appendChild(sec);
+      for (const h of alm.slice(0,15)) addLi(h, h.toks, h.tag, ()=>{
+        if (!spellHint({w:h.w, plan:{toks:h.toks}})) return;
+        S.hints++; const ks=Object.keys(h.toks); if (ks.length===1) S.tokDir=autoDir(h.toks[ks[0]]);
+        $('#sheetHint').classList.remove('open'); renderAll();
+        toast(ks.length ? `${h.w}: red shows what's in the way. Move blocks or Turn` : `${h.w}: find a spot, or move blocks to make room`);
+      });
+    }
+  }
+  if (S.loose.length>4) addMerges();
+}
+
+// ---------- welcome + tutorial ----------
+function statsLine(){
+  const st=loadStats(), d=st.daily&&st.daily[today()];
+  return st.played ? `Games won: ${st.played} · Best score: ${st.best}${d?` · Today's daily: ★ ${d.score}`:''}` : '';
+}
+function showWelcome(){ $('#statsLine').textContent=statsLine(); open('#sheetWelcome'); try{ localStorage.setItem('hbg-welcomed','1'); }catch(e){} }
+function newTutorial(){
+  undoStack=[];
+  S={ label:'tutorial', daily:false, tut:0, nextId:1, tiles:{}, pool:[], loose:[], blocks:{}, board:{}, trayBlocks:[], seq:[], hints:0, start:Date.now(), elapsed:0, done:false, peels:0, dumps:0 };
+  const mk=j=>{ const id=S.nextId++; S.tiles[id]=j; return id; };
+  S.loose=[...'ㄱㅗㄱㅣㅊㅏㄷㅗ'].map(mk);
+  S.pool=[...'ㅜㅂㅋㅇ'].map(mk);          // drawn from the end: ㅇ, ㅋ on the peel, then ㅂ, ㅜ after the dump
+  mghost=null; S.tokDir=null; view.s=1; centerView(); save(); renderAll();
+  $('#toast').classList.remove('show');
+}
+const blockWith=ch=>{ for (const k in S.board){ const id=S.board[k]; if (S.blocks[id].ch===ch) return id; } return null; };
+const blockEls=(...chs)=>chs.map(ch=>{ const id=blockWith(ch); return id&&world.querySelector(`.block[data-id="${id}"]`); });
+function tileEls(js){ const used=new Set(), out=[]; for (const j of js){ const id=S.loose.find(i=>S.tiles[i]===j && !S.seq.includes(i) && !used.has(i)); if (id!=null){ used.add(id); out.push(document.querySelector(`#loose .tile[data-id="${id}"]`)); } } return out; }
+const boardCount=()=>Object.keys(S.board).length;
+const TUT=[
+  { t:'Welcome to <b>글감</b>! You build Korean words from jamo (letter parts). Your hand is at the bottom; the board is above.', hl:()=>[$('#loose')], next:true },
+  { t:'Spell <b>고기</b> (meat): tap <b>ㄱ ㅗ ㄱ ㅣ</b>. Syllables form as you tap.', hl:()=>{ const P=parse(); return P.ok&&P.word==='고기'?[]:[...tileEls([...'ㄱㅗㄱㅣ'].slice(S.seq.length)), $('#wordprev')]; }, done:()=>{ const P=parse(); return (P.ok && P.word==='고기') || boardCount()>=2; } },
+  { t:'Tap any empty square on the board to preview <b>고기</b> there.', hl:()=>[viewEl], done:()=>!!currentGhost() || boardCount()>=2 },
+  { t:'Looks good. Tap <b>Place</b>.', hl:()=>[$('#gOk')], done:()=>boardCount()>=2 },
+  { t:'Blocks on the board can start new words. Tap <b>기</b> on the board.', hl:()=>blockEls('기'), done:()=>S.seq.includes('B:'+blockWith('기')) || !!blockWith('차') },
+  { t:'Spell <b>차</b> (ㅊ ㅏ) to make <b>기차</b> (train). It previews going down; tap <b>↻ Turn</b> so it runs across.', hl:()=>{ const P=parse(); return P.word==='기차' ? [$('#gRot')] : tileEls(['ㅊ','ㅏ']); }, done:()=>{ const P=parse(), G=currentGhost(P); return (P.ok && P.word==='기차' && G && G.dir==='→') || !!blockWith('차'); }, guard:G=>G.dir!=='→'?'Tap ↻ Turn first so it runs across':null },
+  { t:'Tap <b>Place</b>.', hl:()=>[$('#gOk')], done:()=>!!blockWith('차'), guard:G=>G.dir!=='→'?'Tap ↻ Turn first so it runs across':null },
+  { t:'<b>고기차</b> is a chain: <b>고기 → 기차</b>. Each word starts on the last syllable of the one before. The thin tracks inside the tiles show each word.', hl:()=>blockEls('고','기','차'), next:true },
+  { t:'Now cross it: tap <b>차</b>, spell <b>도</b> (ㄷ ㅗ) for <b>차도</b> (roadway) going down, then tap <b>Place</b>.', hl:()=>{ const P=parse(); if (!S.seq.length) return blockEls('차'); return P.word==='차도'?[$('#gOk')]:tileEls(['ㄷ','ㅗ']); }, done:()=>!!blockWith('도') },
+  { t:'Your hand was empty and every word was valid, so you <b>peeled</b> 2 new tiles from the basket. The persimmon count at the top shows what\'s left.', hl:()=>[$('#pool').parentElement], next:true },
+  { t:'You can add a tile to a block on the board. Drag <b>ㅇ</b> onto <b>고</b>: 고 + ㅇ → <b>공</b>, making <b>공기</b> (air).', hl:()=>[...tileEls(['ㅇ']), ...blockEls('고')], done:()=>!!blockWith('공') },
+  { t:'<b>ㅋ</b> is hard to use. Tap <b>Dump</b>, then <b>ㅋ</b>. It goes to the compost and you draw new tiles (composting costs 3 points).', hl:()=>dumpMode?tileEls(['ㅋ']):[$('#btnDump')], done:()=>S.dumps>=1 },
+  { t:'The <b>undo</b> arrow undoes your last move, <b>📖</b> lists your words with meanings and your score, and <b>☰</b> has the rules and new games.', hl:()=>[$('#btnUndo'),$('#btnWords'),$('#btnMenu')], next:true },
+  { t:'Stuck? Tap <b>💡</b>, then <b>✨ Best move</b>.', hl:()=>$('#sheetHint').classList.contains('open')?[$('#hBest')]:[$('#btnHint')], done:()=>{ const P=parse(); return (P.ok && P.fresh>0 && !!currentGhost(P) && !currentGhost(P).err) || S.done; } },
+  { t:'Tap <b>Place</b> to use your last tiles and finish the basket.', hl:()=>[$('#gOk')], done:()=>S.done },
+  { t:'You\'ve got the knack! Scores add tile values, +3 per syllable past two in a word, and +5 per chain link. Words can also end with a particle like <b>를</b> or <b>에서</b>.', hl:()=>[], next:true, last:true },
+];
+let tutEls=[];
+window.tutTick=function(){
+  document.body.classList.toggle('tut-on', S.tut!=null);
+  $('#tut').classList.toggle('on', S.tut!=null);
+  tutEls.forEach(e=>e&&e.classList.remove('tut-hl')); tutEls=[];
+  if (S.tut==null) return;
+  let st=TUT[S.tut];
+  let guard=0;
+  while (st && st.done && st.done() && guard++<20){ S.tut++; st=TUT[S.tut]; save(); }
+  if (!st){ S.tut=null; save(); return tutTick(); }
+  $('#tStep').textContent=`Tutorial · ${S.tut+1} of ${TUT.length}`;
+  $('#tText').innerHTML=st.t;
+  $('#tNext').style.display=st.next?'':'none'; $('#tNext').textContent=st.last?'Finish':'Next';
+  tutEls=(st.hl()||[]).filter(Boolean); tutEls.forEach(e=>e.classList.add('tut-hl'));
+};
+$('#tNext').onclick=()=>{
+  const st=TUT[S.tut]; if (!st) return;
+  if (st.last){ S.tut=null; save(); document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open')); showWelcome(); renderAll(); return; }
+  S.tut++; save(); renderAll();
+};
+$('#tRestart').onclick=()=>newTutorial();
+$('#tSkip').onclick=()=>{ S.tut=null; newGame('daily'); };
+document.addEventListener('click',()=>{ if (S && S.tut!=null) setTimeout(tutTick,0); }, true);
+$('#wTut').onclick=()=>{ $('#sheetWelcome').classList.remove('open'); newTutorial(); };
+$('#wDaily').onclick=()=>{ $('#sheetWelcome').classList.remove('open'); newGame('daily'); };
+$('#wRandom').onclick=()=>{ $('#sheetWelcome').classList.remove('open'); newGame('random'); };
+$('#shareBoard').onclick=async()=>{
+  if (S.tut!=null){ toast('Finish or skip the tutorial first'); return; }
+  const url=shareLink();
+  try{ await navigator.clipboard.writeText(url); toast('Link copied: anyone with it can pick up from here'); }
+  catch(e){ toast('Couldn\'t copy. Use the share menu to copy this page\'s link'); }
+};
+$('#newTut').onclick=()=>{ $('#sheetMenu').classList.remove('open'); newTutorial(); };
+
+// ---------- boot ----------
+applyView();
+function loadFromHash(){
+  const code=location.hash.slice(1); if (!code || code===myHash || code[0]!=='g') return false;
+  try{
+    const T=decodeState(code); if (!T) return false;
+    S=T; undoStack=[]; mghost=null; myHash=code;
+    try{ localStorage.setItem('hbg-welcomed','1'); }catch(e){}
+    document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open'));
+    save(); renderAll(); requestAnimationFrame(centerView);
+    if (S.done) showSharedResult(); else toast(`Shared board: ${S.daily?'Daily '+S.label:'random game'}. Pick up from here`);
+    return true;
+  }catch(e){ toast('That link doesn\'t work with this version of the game'); return false; }
+}
+window.addEventListener('hashchange', loadFromHash);
+let welcomed=false; try{ welcomed=!!localStorage.getItem('hbg-welcomed'); }catch(e){}
+const hadLocal=load();
+try{ const h=location.hash.slice(1); if (hadLocal && h[0]==='g' && encodeState(decodeState(h),true)===encodeState(null,true)) myHash=h; }catch(e){}   // the link is just this browser's own game
+if (loadFromHash()) {}
+else if (!hadLocal) { newGame('daily'); setTimeout(showWelcome,300); }
+else if (!welcomed) { renderAll(); requestAnimationFrame(centerView); setTimeout(showWelcome,300); }
+else { renderAll(); requestAnimationFrame(centerView); }
+window.addEventListener('resize',()=>applyView());
+fetch('glosses.json').then(r=>r.json()).then(m=>{ for (const w in m) if (!GL.has(w)) GL.set(w,m[w]); renderTray(); if ($('#sheetWords').classList.contains('open')) renderWords(); }).catch(()=>{});
+window.__S=()=>S; window.__R=()=>renderAll(); window.__enc=()=>encodeState();
+}
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;boot();},()=>{document.querySelector('#status').textContent='Could not load the word list — reload to try again.';});
+</script>
+</body>
+</html>
