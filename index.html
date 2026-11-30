@@ -231,7 +231,7 @@ kbd{font-family:var(--kfont);background:#fff;border:1px solid var(--line);border
   <h3>Drawing and getting unstuck</h3>
   <p><b>Peel.</b> When every tile is placed and all lines are valid and connected, you draw 2 new tiles automatically. Empty the basket to win.</p>
   <p><b>Dump.</b> Tap Dump, then a tile. It goes to the compost (out of the game) and you draw 3 new ones, or none once the basket is empty, so you can always finish.</p>
-  <p><b>Hints.</b> 💡 lists words you can make, with meanings and where they fit; <b>✨ Best move</b> spells the one using the most tiles. Undo (↶) steps back.</p>
+  <p><b>Hints.</b> 💡 lists words you can make, with meanings and where they fit; <b>✨ Best move</b> spells the one that scores the most, counting chains it extends. Undo (↶) steps back.</p>
   <h3>Scoring</h3>
   <p>Each tile is worth 1–5 points (rarer jamo score more), plus 3 for each syllable past two in a word and 5 for each chain link. Each dumped tile costs 3.</p>
   <h3>Colors</h3>
@@ -442,6 +442,13 @@ function lineInfo(w){
   lineCache.set(w,res); return res;
 }
 const chainWords = (w,segs) => segs.map(g=>[...w].slice(g.s,g.e+1).join(''));
+// points a valid line earns beyond its tiles: +3 per syllable past two in each word, +5 per chain link
+function lineScore(w){
+  const li=lineInfo(w); if (!li) return 0;
+  const base=li.plen?li.base:w; let p=(li.segs.length-1)*5;
+  for (const x of chainWords(base,li.segs)) p+=Math.max(0,[...x].length-2)*3;
+  return p;
+}
 // one-line description of any valid line: word, chain, either + particle
 function lineHTML(w){
   const li = !isWord(w) && lineInfo(w);
@@ -1323,15 +1330,20 @@ function placements(){
   const have=handAtoms(), bm=new Map();
   for (const k in S.board) bm.set(k, S.blocks[S.board[k]].ch);
   const at=(x,y)=>bm.get(x+','+y);
-  const lineOk=cells=>{
-    const seen=new Set();
+  // checks every line through the new cells; returns the points those lines gain (length + chain bonuses), or null if any line breaks
+  const lineGain=cells=>{
+    const seen=new Set(), isNew=new Set(cells.map(([x,y])=>x+','+y)); let gain=0;
     for (const [x,y] of cells) for (const [dx,dy] of [[1,0],[0,1]]){
       let sx=x,sy=y; while(at(sx-dx,sy-dy)){ sx-=dx; sy-=dy; }
       const kk=sx+','+sy+','+dx; if (seen.has(kk)) continue; seen.add(kk);
-      let w='',cx=sx,cy=sy; while(at(cx,cy)){ w+=at(cx,cy); cx+=dx; cy+=dy; }
-      if ([...w].length>=2 && !lineInfo(w)) return false;
+      let w='',cx=sx,cy=sy, old='', oldRuns=[];
+      while(at(cx,cy)){ const c=at(cx,cy); w+=c; if (isNew.has(cx+','+cy)){ oldRuns.push(old); old=''; } else old+=c; cx+=dx; cy+=dy; }
+      oldRuns.push(old);
+      if ([...w].length<2) continue;
+      if (!lineInfo(w)) return null;
+      gain+=lineScore(w); for (const o of oldRuns) if ([...o].length>=2) gain-=lineScore(o);
     }
-    return true;
+    return gain;
   };
   const out=new Map();
   if (!bm.size){
@@ -1353,18 +1365,20 @@ function placements(){
           }
           if (bad || !fresh.length || !fits(need,have)) continue;
           for (const [x,y,c] of fresh) bm.set(x+','+y,c);
-          const ok=lineOk(fresh);
+          const lg=lineGain(fresh);
           for (const [x,y] of fresh) bm.delete(x+','+y);
-          if (!ok) continue;
-          const n=Object.values(need).reduce((a,b)=>a+b,0), score=scoreOf(h.w,toks), prev=out.get(h.w);
-          if (!prev || score>prev.score) out.set(h.w,{...h,rank,toks,dir,n,score});
+          if (lg===null) continue;
+          const n=Object.values(need).reduce((a,b)=>a+b,0), prev=out.get(h.w);
+          let tv=0; for (const a in need) tv+=(VAL[a]||0)*need[a];
+          const score=tv+lg;   // what the board score actually goes up by
+          if (!prev || score>prev.score || (score===prev.score && n>prev.n)) out.set(h.w,{...h,rank,toks,dir,n,score});
         }
       }
     });
   }
   return [...out.values()].sort((a,b)=>b.score-a.score||a.rank-b.rank);
 }
-function bestMove(){ let best=null; for (const p of placements()) if (!best || p.n>best.n) best=p; return best; }
+function bestMove(){ let best=null; for (const p of placements()) if (!best || p.score>best.score || (p.score===best.score && p.n>best.n)) best=p; return best; }
 // spell a placement into the builder with its board syllables in place, ready to Place
 function applyMove(m){
   if (!spellHint({w:m.w, plan:{toks:m.toks}})) return false;
@@ -1377,7 +1391,7 @@ $('#hBest').onclick=()=>{
   S.hints++; save();
   const m=bestMove();
   $('#sheetHint').classList.remove('open');
-  if (m && applyMove(m)){ toast(`Best move: ${m.w} uses ${m.n} tile${m.n>1?'s':''} · tap Place`); return; }
+  if (m && applyMove(m)){ toast(`Best move: ${m.w} · +${m.score} pts, ${m.n} tile${m.n>1?'s':''} · tap Place`); return; }
   const mg=findMerges(1)[0];
   if (mg){ toast(`Try a merge: drag ${mg.j} onto ${mg.from} → ${mg.to}`); return; }
   toast('No word fits right now. Dump a tile you can\'t use.');
