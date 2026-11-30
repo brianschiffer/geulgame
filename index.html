@@ -493,6 +493,7 @@ function makeBag(label){
   return bag;
 }
 function newGame(seedLabel){
+  viewOnly=false;
   undoStack=[];
   const daily = seedLabel==='daily';
   const label = daily ? today() : String(Math.floor(Math.random()*1e9));
@@ -580,7 +581,8 @@ function syncHash(){
   },300);
 }
 const shareLink=()=>{ const c=encodeState(); return c ? LINK_BASE+'#'+c : LINK_BASE; };
-function save(){ try{ localStorage.setItem('hbg-state', JSON.stringify({...S, fresh:undefined, elapsed: S.done?S.elapsed:Date.now()-S.start})); }catch(e){} syncHash(); }
+let viewOnly=false;   // looking at someone else's finished board: don't overwrite this browser's own game
+function save(){ if (viewOnly) return; try{ localStorage.setItem('hbg-state', JSON.stringify({...S, fresh:undefined, elapsed: S.done?S.elapsed:Date.now()-S.start})); }catch(e){} syncHash(); }
 function load(){
   try{
     const o = JSON.parse(localStorage.getItem('hbg-state')||'null');
@@ -838,6 +840,11 @@ function win(A){
 function fillWinLists(A,name){
   $('#winText').textContent = `${name} · ${fmt(S.elapsed)} · ${A.runs.length} words · ${S.hints} hint${S.hints===1?'':'s'} · ${S.dumps} composted`;
   $('#winWords').innerHTML = A.runs.map(r=>`<li>${runEntry(r)}</li>`).join('');
+}
+function showOwnResult(){
+  const A=analyze(); const {name}=fillResult(A); fillWinLists(A,name);
+  $('#winRandom').textContent='Play again';
+  setTimeout(()=>open('#sheetWin'),300);
 }
 function showSharedResult(){
   const A=analyze(); const {name}=fillResult(A,true); fillWinLists(A,name+' · shared board');
@@ -1546,10 +1553,11 @@ function loadFromHash(){
   const code=location.hash.slice(1); if (!code || code===myHash || code[0]!=='g') return false;
   try{
     const T=decodeState(code); if (!T) return false;
-    S=T; undoStack=[]; mghost=null; myHash=code;
+    S=T; undoStack=[]; mghost=null; myHash=code; viewOnly=false;
     try{ localStorage.setItem('hbg-welcomed','1'); }catch(e){}
     document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open'));
-    save(); renderAll(); requestAnimationFrame(centerView);
+    if (S.done) viewOnly=true; else save();
+    renderAll(); requestAnimationFrame(centerView);
     if (S.done) showSharedResult(); else toast(`Shared board: ${S.daily?'Daily '+S.label:'random game'}. Pick up from here`);
     return true;
   }catch(e){ toast('That link doesn\'t work with this version of the game'); return false; }
@@ -1561,7 +1569,7 @@ try{ const h=location.hash.slice(1); if (hadLocal && h[0]==='g' && encodeState(d
 if (loadFromHash()) {}
 else if (!hadLocal) { newGame('daily'); setTimeout(showWelcome,300); }
 else if (!welcomed) { renderAll(); requestAnimationFrame(centerView); setTimeout(showWelcome,300); }
-else { renderAll(); requestAnimationFrame(centerView); }
+else { renderAll(); requestAnimationFrame(centerView); if (myHash && S.done) showOwnResult(); }   // your own finished board's link opens its result
 window.addEventListener('resize',()=>applyView());
 fetch('glosses.json').then(r=>r.json()).then(m=>{ for (const w in m) if (!GL.has(w)) GL.set(w,m[w]); renderTray(); if ($('#sheetWords').classList.contains('open')) renderWords(); }).catch(()=>{});
 
