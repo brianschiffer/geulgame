@@ -406,7 +406,7 @@ function chainSplit(w){
   chainCache.set(w,res); return res;
 }
 const LK = w => `<a class="lk" href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(w)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">look up ↗</a>`;
-const defOf = w => GL.get(w) ? `<span class="gl">${esc(GL.get(w))}</span>` : (isWord(w) ? 'no definition' : 'not in the dictionary');
+const defOf = w => GL.get(w) ? `<span class="gl">${esc(GL.get(w).replace(/,(?=\S)/g,', '))}</span>` : (isWord(w) ? 'no definition' : 'not in the dictionary');
 // particles allowed on the end of a line: 사과를, 학교에서
 const P_INV='에 에서 에게 한테 의 도 만 까지 부터 처럼 보다 마다 조차 하고 께서 에는 에도 에서는 에서도 까지는 부터는 만큼 밖에 에게서 한테서'.split(' ');
 const P_PAIR=[['을','를'],['이','가'],['은','는'],['과','와'],['이나','나'],['이랑','랑'],['으로','로'],['으로는','로는'],['이라도','라도'],['이란','란']];
@@ -837,7 +837,7 @@ function win(A){
 }
 function fillWinLists(A,name){
   $('#winText').textContent = `${name} · ${fmt(S.elapsed)} · ${A.runs.length} words · ${S.hints} hint${S.hints===1?'':'s'} · ${S.dumps} composted`;
-  $('#winWords').innerHTML = A.runs.map(r=>`<li><span class="k">${r.w}</span><span class="e">${r.chain?chainWords(r.plen?r.base:r.w,r.segs).join(' → '):esc(GL.get(r.plen?r.base:r.w)||'')}</span></li>`).join('');
+  $('#winWords').innerHTML = A.runs.map(r=>`<li>${runEntry(r)}</li>`).join('');
 }
 function showSharedResult(){
   const A=analyze(); const {name}=fillResult(A,true); fillWinLists(A,name+' · shared board');
@@ -1226,21 +1226,22 @@ $('#winRandom').onclick=()=>{ $('#sheetWin').classList.remove('open'); if (S.tut
 // ---------- words panel ----------
 $('#btnWords').onclick=()=>{ renderWords(); open('#sheetWords'); };
 const scoreText=sc=>`★ ${sc.total} = tiles ${sc.tiles}${sc.long?` + long words ${sc.long}`:''}${sc.links?` + chain links ${sc.links}`:''}${sc.compost?` − compost ${sc.compost}`:''}`;
+// a line as a word-list entry: the line, then each word's meaning (chains and particles spelled out)
+function runEntry(r){
+  const k=`<span class="k">${esc(r.w)}</span>`;
+  if (!r.ok) return k+'<span class="e">not in dictionary</span>';
+  const ws=chainWords(r.plen?r.base:r.w, r.segs);
+  if (!r.plen && ws.length===1) return k+`<span class="e">${defOf(r.w)}</span>`;
+  const sub = r.plen ? (ws.length>1?'chain of '+ws.length+' + particle':'word + particle') : 'chain of '+ws.length;
+  return k+`<span class="e">${ws.map(x=>`<b class="cw">${esc(x)}</b> ${defOf(x)}`).join('<br>')}${r.plen?`<br><b class="cw">+ ${esc(r.p)}</b> ${P_GLOSS[r.p]}`:''}<span class="sub">${sub}</span></span>`;
+}
 function renderWords(){
   const A=analyze(); const ul=$('#wordList'); $('#scoreLine').textContent=scoreText(computeScore(A));
   if (!A.runs.length){ ul.innerHTML='<li><span class="e">No words yet. Put two blocks side by side.</span></li>'; return; }
   ul.innerHTML='';
   for (const r of A.runs){
     const li=document.createElement('li'); if(!r.ok) li.className='bad';
-    const g=GL.get(r.w);
-    if (r.plen){
-      const ws=chainWords(r.base,r.segs);
-      li.innerHTML=`<span class="k">${r.w}</span><span class="e">${ws.map(x=>`<b class="cw">${x}</b> ${defOf(x)}`).join('<br>')}<br><b class="cw">+ ${r.p}</b> ${P_GLOSS[r.p]}<span class="sub">${ws.length>1?'chain of '+ws.length+' + particle':'word + particle'}</span></span><span class="tag">${r.dir}</span>`;
-    } else if (r.chain){
-      const ws=chainWords(r.w,r.segs);
-      li.innerHTML=`<span class="k">${r.w}</span><span class="e">${ws.map(x=>`<b class="cw">${x}</b> ${defOf(x)}`).join('<br>')}<span class="sub">chain of ${ws.length}</span></span><span class="tag">${r.dir}</span>`;
-    } else
-    li.innerHTML=`<span class="k">${r.w}</span><span class="e">${r.ok?(g?esc(g):'no definition'):'not in dictionary'}</span><span class="tag">${r.dir}</span>`;
+    li.innerHTML=runEntry(r)+`<span class="tag">${r.dir}</span>`;
     li.onclick=()=>{ highlight(r.ids); };
     ul.appendChild(li);
   }
