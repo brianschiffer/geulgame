@@ -148,6 +148,9 @@ button.tut-hl,.block.tut-hl{outline-offset:3px;animation-name:tutpb}
 .wl{list-style:none;padding:0;margin:0}
 .wl li{display:flex;align-items:baseline;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .wl .k{font-family:var(--serif);font-size:20px;font-weight:700;min-width:64px}
+.wl li.multi{flex-wrap:wrap;row-gap:4px}
+.wl li.multi .e{order:3;flex-basis:100%}
+.wl li.multi .tag{margin-left:auto}
 .wl .e{font-size:14px;color:#4b4230;flex:1}
 .wl .tag{font-size:11px;color:var(--muted);white-space:nowrap}
 .wl .parts{display:none;font-family:var(--kfont);font-size:13px;color:var(--muted);width:100%}
@@ -157,7 +160,7 @@ button.tut-hl,.block.tut-hl{outline-offset:3px;animation-name:tutpb}
 .toast.show{opacity:1;top:120px}
 .win{text-align:center}
 .win .big{font-family:var(--serif);font-size:56px;font-weight:700;margin:0;color:var(--kaki-d)}
-.win .sub{font-family:var(--serif);font-size:16px;margin:0 0 6px;color:var(--ink)}
+.win>.sub{font-family:var(--serif);font-size:16px;margin:0 0 6px;color:var(--ink)}
 kbd{font-family:var(--kfont);background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 4px}
 .seg{display:flex;gap:6px;margin:8px 0}
 .seg button{flex:1}
@@ -837,9 +840,11 @@ function win(A){
   $('#winRandom').textContent = S.tut!=null ? 'Play today\'s daily' : 'Play again';
   setTimeout(()=>open('#sheetWin'),400);
 }
+const isMulti = r => r.ok && (r.plen || r.chain);
+function renderWinWords(A){ $('#winWords').innerHTML = A.runs.map(r=>`<li${isMulti(r)?' class="multi"':''}>${runEntry(r)}</li>`).join(''); }
 function fillWinLists(A,name){
   $('#winText').textContent = `${name} · ${fmt(S.elapsed)} · ${A.runs.length} words · ${S.hints} hint${S.hints===1?'':'s'} · ${S.dumps} composted`;
-  $('#winWords').innerHTML = A.runs.map(r=>`<li>${runEntry(r)}</li>`).join('');
+  renderWinWords(A);
 }
 function showOwnResult(){
   const A=analyze(); const {name}=fillResult(A); fillWinLists(A,name);
@@ -1247,7 +1252,7 @@ function renderWords(){
   if (!A.runs.length){ ul.innerHTML='<li><span class="e">No words yet. Put two blocks side by side.</span></li>'; return; }
   ul.innerHTML='';
   for (const r of A.runs){
-    const li=document.createElement('li'); if(!r.ok) li.className='bad';
+    const li=document.createElement('li'); li.className=(!r.ok?'bad':'')+(isMulti(r)?' multi':'');
     li.innerHTML=runEntry(r)+`<span class="tag">${r.dir}</span>`;
     li.onclick=()=>{ highlight(r.ids); };
     ul.appendChild(li);
@@ -1571,7 +1576,7 @@ else if (!hadLocal) { newGame('daily'); setTimeout(showWelcome,300); }
 else if (!welcomed) { renderAll(); requestAnimationFrame(centerView); setTimeout(showWelcome,300); }
 else { renderAll(); requestAnimationFrame(centerView); if (myHash && S.done) showOwnResult(); }   // your own finished board's link opens its result
 window.addEventListener('resize',()=>applyView());
-fetch('glosses.json').then(r=>r.json()).then(m=>{ for (const w in m) if (!GL.has(w)) GL.set(w,m[w]); renderTray(); if ($('#sheetWords').classList.contains('open')) renderWords(); }).catch(()=>{});
+fetch('glosses.json').then(r=>r.json()).then(m=>{ for (const w in m) if (!GL.has(w)) GL.set(w,m[w]); renderTray(); if ($('#sheetWords').classList.contains('open')) renderWords(); if ($('#winWords').children.length) renderWinWords(analyze()); }).catch(()=>{});
 
 }
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;boot();},()=>{document.querySelector('#status').textContent='Could not load the word list — reload to try again.';});
