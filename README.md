@@ -23,6 +23,7 @@ The site is static, with no build step needed to deploy. GitHub Pages serves the
 | `data.json` | Word list, glosses and frequency scores |
 | `glosses.json` | Extra definitions, loaded in the background |
 | `favicon.svg`, `apple-touch-icon.png` | Persimmon icon |
+| `og.png` | Link preview image for Messages and social apps |
 | `dev/src.html`, `dev/hangul.js` | Source; run `python3 rebuild.py` from `dev/` to regenerate `index.html` (`--dev` keeps test hooks) |
 | `dev/build_data.py` | Builds the data files from KEngDic and FrequencyWords (expects the raw downloads in `dev/raw/`, or set `GEULGAM_RAW`) |
 | `dev/sim.js` | Bot simulator used to balance the tile mix and rules |

@@ -7,6 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%221%22%20y%3D%224.1%22%20width%3D%2262%22%20height%3D%2258.9%22%20rx%3D%2210.333333333333334%22%20fill%3D%22%23d2b68b%22/%3E%3Crect%20x%3D%221.775%22%20y%3D%221.775%22%20width%3D%2260.45%22%20height%3D%2257.35%22%20rx%3D%2210.333333333333334%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23e1cba6%22%20stroke-width%3D%221.55%22/%3E%3Cg%20transform%3D%22translate%289.68%2C8.75%29%20scale%281.3950%29%22%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2219.5%22%20rx%3D%2213.5%22%20ry%3D%2210.5%22%20fill%3D%22%23e8692c%22/%3E%3Cellipse%20cx%3D%2210.5%22%20cy%3D%2216%22%20rx%3D%224.2%22%20ry%3D%222.4%22%20fill%3D%22%23f7a36a%22%20opacity%3D%22.75%22/%3E%3Cpath%20d%3D%22M16%2011.2c-2.2-3.4-6.6-3.6-8.6-1.4%202.6%201.6%205.4%202%208.6%201.4zm0%200c2.2-3.4%206.6-3.6%208.6-1.4-2.6%201.6-5.4%202-8.6%201.4zm0%200c-1.6%201.6-4.6%203.4-7.4%202.6%201.4-2%204.2-3%207.4-2.6zm0%200c1.6%201.6%204.6%203.4%207.4%202.6-1.4-2-4.2-3-7.4-2.6z%22%20fill%3D%22%233d5a3a%22/%3E%3Cpath%20d%3D%22M16%2010.5V5.5%22%20stroke%3D%22%235b4630%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="글감">
+<meta name="description" content="A Korean word game: combine jamo into syllables and build a crossword. Daily puzzle, hints with English meanings.">
+<meta property="og:title" content="글감 · Geulgam">
+<meta property="og:description" content="Korean Bananagrams: combine jamo into syllables and build a crossword. Play today's daily.">
+<meta property="og:image" content="https://geulgame.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://geulgame.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +92,8 @@ header,#tray,.sheet .card{background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .wl li.sec{cursor:default;border-bottom:none;padding:12px 2px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .wl li.sec b{font-family:var(--serif);font-size:14px;color:var(--kaki-d);text-transform:none;letter-spacing:0}
 .bigscore{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--kaki-d);margin:2px 0}
-.share{word-break:break-all;font:13px/1.35 var(--kfont);background:#fff8ec;border:1px solid var(--line);border-radius:10px;padding:8px 10px;white-space:pre-wrap;text-align:left;user-select:text;-webkit-user-select:text;margin:6px 0}
+.share .slink{color:var(--kaki-d);font-weight:700;text-decoration:none}
+.share{overflow-wrap:anywhere;font:13px/1.35 var(--kfont);background:#fff8ec;border:1px solid var(--line);border-radius:10px;padding:8px 10px;white-space:pre-wrap;text-align:left;user-select:text;-webkit-user-select:text;margin:6px 0}
 .welcome .col{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
 .welcome .col button{padding:11px;font-size:15px}
 #tut{position:absolute;left:10px;right:10px;top:10px;z-index:6;display:none;background:#fffaf1f5;border:2px solid var(--kaki);border-radius:14px;padding:10px 12px;box-shadow:0 4px 18px #3a2a1c26}
@@ -216,7 +225,7 @@ kbd{font-family:var(--kfont);background:#fff;border:1px solid var(--line);border
   <p style="font-family:var(--serif);color:var(--muted);margin-top:0">글감 means <i>material for writing</i>, and 감 is a persimmon. Gather the pieces and build words from them.</p>
   <div class="seg"><button id="newDaily" class="primary">Today's daily</button><button id="newRandom">Random game</button></div>
   <button id="newTut" style="width:100%;margin-bottom:6px">Replay the tutorial</button>
-  <button id="shareBoard" style="width:100%;margin-bottom:6px">Copy a link to this board</button>
+  <button id="shareBoard" style="width:100%;margin-bottom:6px">Share this board</button>
   <h3>How to play</h3>
   <p>Build a connected crossword of Korean words from the jamo in your hand. Use every tile and you draw more; empty the basket to win.</p>
   <h3>Building words</h3>
@@ -255,7 +264,7 @@ kbd{font-family:var(--kfont);background:#fff;border:1px solid var(--line);border
   <p class="scoreline" id="winBreak"></p>
   <p id="winText"></p>
   <pre class="share" id="shareText"></pre>
-  <button id="btnShare" style="width:100%;margin:4px 0 8px">Copy result and link</button>
+  <button id="btnShare" class="primary" style="width:100%;margin:4px 0 8px">Share result</button>
   <ul class="wl" id="winWords" style="text-align:left"></ul>
   <div class="seg"><button id="winRandom" class="primary">Play again</button><button data-close>Admire board</button></div>
 </div></div>
@@ -706,13 +715,26 @@ function shareGrid(){
 }
 function loadStats(){ try{ return JSON.parse(localStorage.getItem('hbg-stats')||'{}'); }catch(e){ return {}; } }
 function saveStats(st){ try{ localStorage.setItem('hbg-stats',JSON.stringify(st)); }catch(e){} }
+let shareBody='', shareURL='';
+// system share sheet where there is one (iPhone, Android); otherwise copy
+async function shareOut(text,url,copied){
+  if (navigator.share){
+    try{ await navigator.share(url?{title:'글감 · Geulgam',text,url}:{title:'글감 · Geulgam',text}); return; }
+    catch(e){ if (e && e.name==='AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(url?text+'\n'+url:text); toast(copied); }
+  catch(e){ toast('Couldn\'t share. Use the browser\'s share menu instead'); }
+}
 function fillResult(A, viewing){
   const sc=computeScore(A); S.final=sc.total;
   $('#winScore').textContent=`★ ${sc.total}`;
   $('#winBreak').textContent=scoreText(sc).replace(/^★ \d+ = /,'');
   const name = S.tut!=null ? 'Tutorial' : S.daily ? 'Daily '+S.label : 'Random game';
   const share=`글감 ${S.daily?'Daily '+S.label:S.tut!=null?'Tutorial':'Random'}\n★ ${sc.total} · ⏱ ${fmt(S.elapsed)} · ${S.dumps} composted\n${shareGrid()}${S.tut==null?'\n'+shareLink():''}`.trim();
-  $('#shareText').textContent=share;
+  if (S.tut==null){ shareBody=share.slice(0,share.lastIndexOf('\n')); shareURL=shareLink(); } else { shareBody=share; shareURL=''; }
+  const box=$('#shareText'); box.textContent=shareBody;
+  if (shareURL){ const a=document.createElement('a'); a.className='slink'; a.href=shareURL; a.target='_blank'; a.rel='noopener';
+    a.textContent=`geulgame.com · ${S.daily?'Daily '+S.label:'Random game'} board ↗`; box.append('\n',a); }
   return {sc,name};
 }
 function win(A){
@@ -1115,11 +1137,7 @@ document.querySelectorAll('.sheet').forEach(sh=>{ sh.addEventListener('click',e=
 $('#btnMenu').onclick=()=>open('#sheetMenu');
 $('#newDaily').onclick=()=>{ $('#sheetMenu').classList.remove('open'); newGame('daily'); };
 $('#newRandom').onclick=()=>{ $('#sheetMenu').classList.remove('open'); newGame('random'); };
-$('#btnShare').onclick=async()=>{
-  const txt=$('#shareText').textContent;
-  try{ await navigator.clipboard.writeText(txt); toast('Result copied'); }
-  catch(e){ const r=document.createRange(); r.selectNodeContents($('#shareText')); const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('Select and copy the text above'); }
-};
+$('#btnShare').onclick=()=>shareOut(shareBody,shareURL,'Result and link copied');
 $('#winRandom').onclick=()=>{ $('#sheetWin').classList.remove('open'); if (S.tut!=null || S.fromLink){ S.tut=null; newGame('daily'); } else newGame('random'); };
 
 // ---------- words panel ----------
@@ -1433,9 +1451,7 @@ $('#wDaily').onclick=()=>{ $('#sheetWelcome').classList.remove('open'); newGame(
 $('#wRandom').onclick=()=>{ $('#sheetWelcome').classList.remove('open'); newGame('random'); };
 $('#shareBoard').onclick=async()=>{
   if (S.tut!=null){ toast('Finish or skip the tutorial first'); return; }
-  const url=shareLink();
-  try{ await navigator.clipboard.writeText(url); toast('Link copied: anyone with it can pick up from here'); }
-  catch(e){ toast('Couldn\'t copy. Use the share menu to copy this page\'s link'); }
+  shareOut(`글감 ${S.daily?'Daily '+S.label:'random game'}: pick up my board from here`, shareLink(), 'Link copied: anyone with it can pick up from here');
 };
 $('#newTut').onclick=()=>{ $('#sheetMenu').classList.remove('open'); newTutorial(); };
 
